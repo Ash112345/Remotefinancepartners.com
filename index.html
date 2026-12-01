@@ -1,519 +1,761 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Remote Finance Partners | Run every site without the stress</title>
-  <meta name="description" content="We help multi-site owner-operators find where the business is losing money, fix it, and get their weekends back. No new software. No new hires.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy: #0B1F3B;
-      --green: #1F6F54;
-      --green-dark: #17553F;
-      --sage: #D7E7DD;
-      --sage-light: #EEF5F0;
-      --paper: #FBFCFA;
-      --muted: #4A5A6A;
-      --line: #C4D6CB;
-      --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-      --display: "Playfair Display", Georgia, "Times New Roman", serif;
-      --wrap: 1180px;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-    body {
-      margin: 0;
-      font-family: var(--font);
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      color: var(--navy);
-      background: var(--paper);
-      -webkit-font-smoothing: antialiased;
-    }
-    img { max-width: 100%; }
-    a { color: inherit; }
-    a:focus-visible, button:focus-visible {
-      outline: 3px solid var(--green);
-      outline-offset: 3px;
-      border-radius: 2px;
-    }
-    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
-    .skip {
-      position: absolute; left: -999px; top: 0;
-      background: var(--navy); color: #fff; padding: .75rem 1rem; z-index: 10;
-    }
-    .skip:focus { left: 1rem; top: 1rem; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remote Finance Partners | Money in, costs down, problems caught early</title>
+<meta name="description" content="For B2B businesses that run on crews, vehicles, sites or stock. We find where money is slipping through, fix how the work gets done, and handle the follow-up so it doesn't land back on your desk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1F3B;
+  --green:#1F6F54;
+  --green-dk:#175a43;
+  --sage:#D7E7DD;
+  --off:#F2F5F8;
+  --slate:#303F4A;
+  --muted:#6B7280;
+  --border:#DDE3EA;
+  --white:#FFFFFF;
+  --radius:14px;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--slate);background:var(--white);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--green);text-decoration:none}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:var(--navy);line-height:1.2}
+h1{font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:700}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:700;margin-bottom:18px}
+h3{font-size:1.3rem;font-weight:600;margin-bottom:10px}
+p{margin-bottom:16px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+.bg-off{background:var(--off)}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.lede{font-size:1.15rem;max-width:760px}
+.narrow{max-width:760px}
 
-    /* Type */
-    h1, h2, h3 {
-      font-family: var(--display);
-      font-weight: 700;
-      line-height: 1.08;
-      letter-spacing: -0.005em;
-      margin: 0;
-    }
-    h1 { font-size: clamp(2.7rem, 7vw, 5.5rem); max-width: 14ch; }
-    h2 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); max-width: 18ch; }
-    h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
-    p { margin: 0 0 1em; max-width: 62ch; }
-    .kicker {
-      display: block;
-      font-weight: 600;
-      font-size: 1rem;
-      color: var(--green);
-      margin-bottom: .9rem;
-    }
-    .lede { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; max-width: 40ch; }
+/* Buttons */
+.btn{display:inline-block;font-weight:600;font-size:.98rem;padding:14px 26px;border-radius:999px;border:2px solid var(--green);transition:background .2s,color .2s,border-color .2s;cursor:pointer}
+.btn-primary{background:var(--green);color:var(--white)}
+.btn-primary:hover{background:var(--green-dk);border-color:var(--green-dk)}
+.btn-ghost{background:transparent;color:var(--green)}
+.btn-ghost:hover{background:var(--green);color:var(--white)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
-    /* Buttons */
-    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-    .btn {
-      display: inline-block;
-      font-weight: 700;
-      font-size: 1rem;
-      text-decoration: none;
-      padding: .95rem 1.4rem;
-      border-radius: 4px;
-      border: 2px solid transparent;
-      transition: background-color .15s ease, color .15s ease;
-    }
-    .btn-primary { background: var(--green); color: #fff; }
-    .btn-primary:hover { background: var(--green-dark); }
-    .btn-secondary { border-color: var(--navy); color: var(--navy); }
-    .btn-secondary:hover { background: var(--navy); color: #fff; }
-    .btn-light { background: var(--sage); color: var(--navy); }
-    .btn-light:hover { background: #fff; }
-    .btn-outline-light { border-color: var(--sage); color: #fff; }
-    .btn-outline-light:hover { background: var(--sage); color: var(--navy); }
+/* Nav */
+.site-nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);border-bottom:1px solid var(--border);backdrop-filter:blur(6px)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;color:var(--navy);white-space:nowrap}
+.logo span{color:var(--green)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links > li > a,.nav-links > li > button{font-family:inherit;font-size:.95rem;font-weight:500;color:var(--slate);background:none;border:none;cursor:pointer;padding:8px 0}
+.nav-links > li > a:hover,.nav-links > li > button:hover{color:var(--green)}
+.nav-links .active{color:var(--navy);font-weight:600}
+.nav-links > li > a.nav-cta{background:var(--green);color:var(--white);padding:10px 20px;border-radius:999px;font-weight:600}
+.nav-links > li > a.nav-cta:hover{background:var(--green-dk);color:var(--white)}
+.has-drop{position:relative}
+.has-drop > button::after{content:"";display:inline-block;margin-left:7px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px)}
+.dropdown{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 18px 40px rgba(11,31,59,.12);padding:26px;display:none;grid-template-columns:repeat(3,minmax(200px,1fr));gap:26px;width:max-content;max-width:760px}
+.has-drop:hover .dropdown,.has-drop.open .dropdown{display:grid}
+.has-drop::before{content:"";position:absolute;top:100%;left:0;right:0;height:16px}
+.drop-group h4{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:10px;font-weight:700}
+.drop-group a{display:block;color:var(--slate);font-size:.94rem;padding:6px 0}
+.drop-group a:hover{color:var(--green)}
+.menu-toggle{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;position:relative}
+.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{position:absolute;left:8px;width:24px;height:2px;background:var(--navy);content:"";transition:transform .2s}
+.menu-toggle span{top:19px}
+.menu-toggle span::before{top:-7px;left:0}
+.menu-toggle span::after{top:7px;left:0}
 
-    /* Header */
-    .site-header { border-bottom: 1px solid var(--line); background: var(--paper); color: var(--navy); }
-    .site-header .wrap {
-      display: flex; align-items: center; flex-wrap: wrap;
-      gap: .75rem 1.75rem; padding-top: 1rem; padding-bottom: 1rem;
-    }
-    .wordmark {
-      font-family: var(--display); font-weight: 700; font-size: 1.35rem;
-      text-decoration: none; letter-spacing: -0.005em; margin-right: auto;
-    }
-    .site-nav { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
-    .site-nav a { text-decoration: none; font-weight: 600; font-size: .98rem; padding: .25rem 0; border-bottom: 2px solid transparent; }
-    .site-nav a:hover { color: var(--green); }
-    .site-nav a[aria-current="page"] { color: var(--green); border-bottom-color: var(--green); }
-    @media (max-width: 720px) { .site-nav { order: 3; width: 100%; gap: 1.25rem; } }
-    .site-header .btn { padding: .6rem 1rem; font-size: .95rem; white-space: nowrap; }
-    @media (max-width: 480px) { .wordmark { font-size: 1.15rem; line-height: 1.15; } }
+/* Hero */
+.hero{background:var(--off);padding:96px 0 88px}
+.hero h1{max-width:900px;margin-bottom:24px}
+.hero .lede{margin-bottom:30px}
+.proof{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin-bottom:30px}
+.proof li{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:999px;padding:10px 18px 10px 12px;font-weight:600;color:var(--navy)}
+.proof li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F6F54' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/13px no-repeat}
+.founder-line{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.avatar{width:52px;height:52px;border-radius:50%;border:3px solid var(--sage);background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;flex-shrink:0;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.founder-line strong{color:var(--navy);display:block}
+.founder-line small{color:var(--muted);font-size:.9rem}
+.no-new{font-weight:600;color:var(--navy);margin-top:22px}
 
-    /* Sections */
-    section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
+/* Lists (project rule: green left border on off background, no bullets) */
+.rfp-list{list-style:none;display:grid;gap:10px;margin:24px 0}
+.rfp-list li{background:var(--off);border-left:4px solid var(--green);padding:14px 18px;border-radius:0 8px 8px 0}
+.bg-off .rfp-list li{background:var(--white)}
 
-    /* Hero */
-    .hero { padding-top: clamp(3.5rem, 8vw, 6.5rem); }
-    .hero h1 { margin-bottom: 1.75rem; }
-    .benefits {
-      list-style: none; padding: 0; margin: 1.75rem 0 0;
-      display: flex; flex-wrap: wrap; row-gap: .5rem;
-      font-weight: 700; font-size: 1.05rem;
-    }
-    .benefits li { padding-right: 1rem; margin-right: 1rem; border-right: 2px solid var(--green); line-height: 1.2; }
-    .benefits li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
-    @media (max-width: 600px) {
-      .benefits { flex-direction: column; }
-      .benefits li { border-right: 0; margin-right: 0; padding: 0 0 0 .75rem; border-left: 3px solid var(--green); }
-      .benefits li:last-child { padding-left: .75rem; }
-    }
-    .byline { margin-top: 1.25rem; color: var(--muted); font-size: .98rem; }
-    .promise { margin-top: 1.5rem; font-weight: 600; }
+/* Pain */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.moments{display:grid;gap:16px;margin-top:8px}
+.moment{background:var(--navy);color:#C9D3E0;border-radius:var(--radius);padding:28px}
+.moment .time{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--white);display:block;margin-bottom:6px}
+.moment p{margin:0}
+.kicker{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--navy);margin-top:26px}
 
-    /* Problem */
-    .problem { background: var(--sage); }
-    .split { display: grid; gap: 2.5rem; }
-    @media (min-width: 900px) {
-      .split { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-    }
-    .problem h2 { margin-bottom: 1.5rem; }
-    .ruled { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); }
-    .ruled li {
-      padding: 1.05rem 0; border-bottom: 1px solid rgba(11,31,59,.25);
-      font-size: 1.12rem; font-weight: 500; line-height: 1.4;
-    }
+/* Sectors */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
+.card h3{font-size:1.2rem}
+.card p{font-size:.97rem;margin:0}
+.sector-icon{width:40px;height:40px;border-radius:10px;background:var(--sage);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.sector-icon svg{width:22px;height:22px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.after-grid{margin-top:32px;font-weight:600;color:var(--navy)}
 
-    /* What we do */
-    .what h2 { margin-bottom: 1.5rem; }
-    .straight { font-weight: 700; }
-    .ppp { margin-top: clamp(3rem, 7vw, 5rem); }
-    .ppp h3 { margin-bottom: 2rem; }
-    .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
-    @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
-    .steps li { border-top: 2px solid var(--navy); padding-top: 1.25rem; }
-    .step-num {
-      display: block; font-family: var(--display); font-weight: 700;
-      font-size: 3.5rem; line-height: 1; color: var(--green); margin-bottom: .5rem;
-    }
-    .step-title { display: block; font-family: var(--display); font-weight: 700; font-size: 1.6rem; margin-bottom: .5rem; }
-    .steps p { margin: 0; color: var(--muted); }
+/* Framework */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.step{background:var(--off);border-radius:var(--radius);padding:30px;position:relative}
+.step-num{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--green);line-height:1;margin-bottom:12px;display:block}
+.step p{margin:0;font-size:.98rem}
+.straight{font-weight:600;color:var(--navy)}
 
-    /* Case study */
-    .case { background: var(--navy); color: #fff; }
-    .case .kicker { color: var(--sage); }
-    .case-intro { margin-bottom: clamp(3rem, 6vw, 4.5rem); }
-    .case-intro h2 { margin-bottom: 1.25rem; }
-    .case-intro p { font-size: 1.2rem; color: var(--sage); max-width: 46ch; }
-    .case-body { display: grid; gap: 3rem; }
-    @media (min-width: 900px) {
-      .case-body { grid-template-columns: minmax(300px, 5fr) 7fr; gap: 5rem; }
-      .grid-panel { position: sticky; top: 2rem; align-self: start; }
-    }
-    .grid-panel figure { margin: 0; }
-    .grid {
-      display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px;
-      max-width: 440px;
-    }
-    .cell {
-      aspect-ratio: 1; border-radius: 3px; position: relative;
-      transition: opacity .35s ease;
-    }
-    .c-own { background: #3A5475; }
-    .c-single { background: var(--green); }
-    .c-single::after {
-      content: ""; position: absolute; width: 34%; height: 34%;
-      left: 33%; top: 33%; border-radius: 50%; background: var(--sage);
-    }
-    .c-none { border: 2px dashed var(--sage); }
-    @media (prefers-reduced-motion: reduce) { .cell { transition: none; } }
-    .grid[data-focus="none"] .cell:not(.c-none),
-    .grid[data-focus="single"] .cell:not(.c-single) { opacity: .15; }
-    .legend { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .6rem; font-size: .98rem; color: var(--sage); }
-    .legend li { display: flex; align-items: center; gap: .75rem; }
-    .legend .cell { width: 20px; flex: 0 0 20px; }
-    figcaption { margin-top: 1rem; font-size: .95rem; color: var(--sage); max-width: 40ch; }
+/* Elephant / offers */
+.offer-group{margin-top:52px}
+.offer-group > h3{font-size:1.5rem;margin-bottom:6px}
+.offer-group > .group-label{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:block}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+.lever-card{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--border);border-left:4px solid var(--green);border-radius:0 var(--radius) var(--radius) 0;padding:24px;color:var(--slate);transition:box-shadow .2s,transform .2s}
+.lever-card:hover{box-shadow:0 12px 28px rgba(11,31,59,.1);transform:translateY(-2px)}
+.lever-card h4{font-family:'Playfair Display',serif;color:var(--navy);font-size:1.12rem;font-weight:600;margin-bottom:10px;line-height:1.3}
+.lever-card p{font-size:.95rem;flex-grow:1}
+.lever-card .more{font-weight:600;color:var(--green);font-size:.92rem}
+.lever-card .more::after{content:" \2192"}
+.rfp-callout{background:var(--sage);border-radius:var(--radius);padding:40px;margin-top:60px}
+.rfp-callout h3{font-size:1.55rem;margin-bottom:14px}
+.rfp-callout p:last-child{margin-bottom:0}
+.start-bite{margin-top:40px}
+.start-bite p{font-size:1.1rem}
 
-    .finding + .finding { margin-top: clamp(4rem, 9vw, 7rem); padding-top: clamp(2.5rem, 5vw, 3.5rem); border-top: 1px solid rgba(215,231,221,.3); }
-    .stat { margin: 0 0 1.5rem; }
-    .stat-figure {
-      display: block; font-family: var(--display); font-weight: 700;
-      font-size: clamp(4rem, 10vw, 7rem); line-height: .95; letter-spacing: -0.01em;
-    }
-    .stat-label { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.05; margin-top: .5rem; color: var(--sage); }
-    .finding p { color: #E4ECE7; }
-    .finding ul { margin: 0 0 1em; padding-left: 1.2rem; color: #E4ECE7; }
-    .finding li { margin-bottom: .6rem; max-width: 60ch; }
-    .finding .emph { color: #fff; font-weight: 700; }
-    .finding .actions { margin-top: 1.75rem; }
+/* Case study */
+.case-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start;margin-top:40px}
+.case{background:var(--navy);color:#E4ECE7}
+.case h2{color:var(--white)}
+.case .eyebrow{color:var(--sage)}
+.case .lede{color:var(--sage)}
+.squares-wrap{position:sticky;top:96px}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;max-width:440px}
+.cell{aspect-ratio:1;border-radius:3px;position:relative;transition:opacity .35s ease}
+.c-own{background:#3A5475}
+.c-single{background:var(--green)}
+.c-single::after{content:"";position:absolute;width:34%;height:34%;left:33%;top:33%;border-radius:50%;background:var(--sage)}
+.c-none{border:2px dashed var(--sage)}
+.grid[data-focus="none"] .cell:not(.c-none),.grid[data-focus="single"] .cell:not(.c-single){opacity:.15}
+@media (prefers-reduced-motion:reduce){.cell{transition:none}}
+.legend{list-style:none;margin-top:24px;display:grid;gap:10px;font-size:.95rem;color:var(--sage)}
+.legend li{display:flex;align-items:center;gap:12px}
+.legend .cell{width:20px;flex:0 0 20px}
+.squares-note{font-size:.9rem;color:var(--sage);margin:16px 0 0;max-width:40ch}
+.finding{padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid rgba(215,231,221,.3)}
+.finding:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.finding .label{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage)}
+.stat{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(3.5rem,8vw,5.5rem);color:var(--white);line-height:1;margin:10px 0 4px}
+.stat-sub{font-family:'Playfair Display',serif;font-weight:700;font-size:1.6rem;color:var(--sage);margin-bottom:20px}
+.case-strong{font-weight:700;color:var(--white)}
+.case .rfp-list li{background:rgba(255,255,255,.06);border-left-color:var(--sage)}
+.case .btn-ghost{color:var(--white);border-color:rgba(255,255,255,.5)}
+.case .btn-ghost:hover{background:var(--white);color:var(--navy);border-color:var(--white)}
+.sell-band{background:var(--sage);padding:56px 0}
+.sell-band-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.sell-band h3{font-size:1.6rem;margin-bottom:8px}
+.sell-band p{margin:0;max-width:620px}
+.sell-band .eyebrow{color:var(--green-dk)}
+.text-link{font-weight:700;color:var(--navy);border-bottom:2px solid var(--green);padding-bottom:2px;white-space:nowrap}
+.text-link::after{content:" \2192"}
+.text-link:hover{color:var(--green)}
 
-    /* About */
-    .about .wrap { max-width: 1040px; display: grid; gap: 2rem; }
-    @media (min-width: 860px) {
-      .about .wrap { grid-template-columns: 240px 1fr; gap: 4rem; align-items: start; }
-    }
-    .portrait {
-      width: 160px; height: 160px; border-radius: 50%; object-fit: cover;
-      border: 4px solid var(--sage); display: block;
-    }
-    @media (min-width: 860px) { .portrait { width: 240px; height: 240px; } }
-    .portrait-caption { margin-top: .9rem; font-weight: 700; line-height: 1.3; }
-    .portrait-caption span { display: block; font-weight: 400; color: var(--muted); font-size: .95rem; }
-    .byline { display: flex; align-items: center; gap: .75rem; }
-    .byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: 0 0 44px; }
-    .about h2 { margin-bottom: 2rem; }
-    .about p { font-size: 1.12rem; line-height: 1.7; }
-    .about .closer {
-      font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 1.75rem);
-      line-height: 1.3; margin-top: 2rem; padding-left: 1.25rem; border-left: 4px solid var(--green);
-    }
+/* Selling */
+.sell-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.sell-list{list-style:none;display:grid;gap:12px}
+.sell-list li{background:var(--white);border-left:4px solid var(--green);padding:16px 20px;border-radius:0 10px 10px 0}
+.sell-list strong{color:var(--navy);display:block;margin-bottom:2px}
+blockquote{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--navy);background:var(--off);border-left:4px solid var(--green);padding:24px 28px;border-radius:0 var(--radius) var(--radius) 0;margin:26px 0;line-height:1.45}
+.bg-off blockquote{background:var(--white)}
+.small-print{font-size:.95rem;color:var(--muted)}
 
-    /* Who */
-    .who { background: var(--sage-light); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .who h2 { margin-bottom: 1.5rem; }
-    .who p { font-size: 1.12rem; }
+/* Why */
+.why-grid{display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:start}
+.portrait{width:240px;height:240px;border-radius:50%;object-fit:cover;border:4px solid var(--sage);display:block}
+.portrait-caption{margin-top:14px;font-weight:700;color:var(--navy);line-height:1.3}
+.portrait-caption span{display:block;font-weight:400;color:var(--muted);font-size:.95rem}
+.sign{margin-top:24px}
+.sign strong{display:block;color:var(--navy)}
+.sign span{color:var(--muted);font-size:.95rem}
 
-    /* Contact */
-    .contact { background: var(--green); color: #fff; }
-    .contact .kicker { color: var(--sage); }
-    .contact h2 { margin-bottom: 1.5rem; }
-    .contact p { font-size: 1.2rem; }
+/* Partners */
+.promise{margin-top:36px;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:26px 30px}
+.promise p{margin:0}
 
-    /* Footer */
-    .site-footer { background: var(--navy); color: var(--sage); padding: 2.5rem 0; font-size: .92rem; }
-    .site-footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; }
-    .site-footer strong { color: #fff; font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
-    .legal { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-    @media (max-width: 480px) {
-      .site-header .wrap { column-gap: .6rem; }
-      .wordmark { font-size: 1.02rem; }
-      .site-header .btn { font-size: .82rem; padding: .5rem .7rem; }
-    }
-  </style>
+/* CTA block */
+.cta-block{background:var(--navy);border-radius:20px;padding:64px 48px;text-align:center;color:#C9D3E0}
+.cta-label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:16px}
+.cta-block h2{color:var(--white);max-width:720px;margin:0 auto 16px}
+.cta-block p{max-width:620px;margin:0 auto}
+.cta-block .btn-row{justify-content:center}
+.cta-block .btn-ghost{color:var(--white);border-color:rgba(255,255,255,.5)}
+.cta-block .btn-ghost:hover{background:var(--white);color:var(--navy);border-color:var(--white)}
+.cta-small{font-size:.9rem;margin-top:22px!important;color:#9FB0C4}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:34px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot-right{font-size:.88rem;color:var(--muted);text-align:right}
+.foot-right a{color:var(--muted);text-decoration:underline}
+
+/* Responsive */
+@media (max-width:980px){
+  .grid-3,.offers{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .two-col,.case-grid,.sell-grid,.why-grid{grid-template-columns:1fr;gap:36px}
+  .squares-wrap{position:static}
+  .portrait{width:160px;height:160px}
+}
+@media (max-width:860px){
+  .menu-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:0;padding:12px 24px 24px;max-height:calc(100vh - 72px);overflow-y:auto}
+  .site-nav.open .nav-links{display:flex}
+  .nav-links > li{border-bottom:1px solid var(--border)}
+  .nav-links > li:last-child{border-bottom:none;padding-top:16px}
+  .nav-links > li > a,.nav-links > li > button{display:block;width:100%;text-align:left;padding:14px 0}
+  .nav-links > li > a.nav-cta{text-align:center;padding:14px 20px}
+  .has-drop:hover .dropdown{display:none}
+  .has-drop.open .dropdown{display:grid}
+  .dropdown{position:static;transform:none;box-shadow:none;border:none;padding:0 0 16px;grid-template-columns:1fr;gap:16px;width:auto}
+  .has-drop::before{display:none}
+}
+@media (max-width:620px){
+  section{padding:64px 0}
+  .hero{padding:64px 0}
+  .grid-3,.offers{grid-template-columns:1fr}
+  .cta-block{padding:44px 24px}
+  .rfp-callout{padding:28px}
+  .foot{flex-direction:column;align-items:flex-start}
+  .foot-right{text-align:left}
+}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="wordmark" href="/">Remote Finance Partners</a>
-      <ul class="site-nav" aria-label="Main">
-        <li><a href="/" aria-current="page">Home</a></li>
-        <li><a href="/credit-control/">Credit control</a></li>
-        <li><a href="/resources/">Resources</a></li>
+<!-- NAV -->
+<header class="site-nav" id="siteNav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">Remote Finance <span>Partners</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    <ul class="nav-links">
+      <li><a href="/" class="active">Home</a></li>
+      <li class="has-drop" id="servicesDrop">
+        <button type="button" aria-expanded="false" aria-haspopup="true">Services</button>
+        <div class="dropdown">
+          <div class="drop-group">
+            <h4>Get paid for the work you do</h4>
+            <a href="/credit-control/">Credit control and overdue invoices</a>
+            <a href="/unbilled-work-recovery/">Unbilled work recovery</a>
+          </div>
+          <div class="drop-group">
+            <h4>Stop paying for things you shouldn't</h4>
+            <a href="/supplier-overpayments/">Supplier overpayments and credits</a>
+            <a href="/plant-hire-charges/">Plant and equipment hire charges</a>
+            <a href="/agency-labour/">Agency labour and timesheets</a>
+          </div>
+          <div class="drop-group">
+            <h4>Catch problems earlier</h4>
+            <a href="/supplier-follow-up/">Supplier order and delivery follow-up</a>
+            <a href="/job-readiness/">Job readiness checks</a>
+            <a href="/compliance-tracking/">Compliance and renewal tracking</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="/selling-your-business/">Selling your business</a></li>
+      <li><a href="#partners">Partners</a></li>
+      <li><a href="/resources/">Resources</a></li>
+      <li><a href="https://calendar.app.google/TVanDkYEdQWnCiaS9" class="nav-cta" target="_blank" rel="noopener">Book an intro call</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <h1>Your business shouldn't need you at 6am on a Sunday. Or 9pm on a Wednesday.</h1>
+    <p class="lede">For B2B businesses that run on crews, vehicles, sites or stock. We find where money is slipping through, fix how the work gets done, and handle the follow-up so it doesn't land back on your desk.</p>
+    <ul class="proof">
+      <li>Money in</li>
+      <li>Costs down</li>
+      <li>Problems caught early</li>
+    </ul>
+    <div class="founder-line">
+      <div class="avatar"><img src="/ash-abraham.jpg" alt="Ash Abraham" width="52" height="52"></div>
+      <div><strong>Ash Abraham</strong><small>Founder @ Remote Finance Partners</small></div>
+    </div>
+    <p class="no-new">No new software. No new hires. Start with one problem.</p>
+    <div class="btn-row">
+      <a href="https://calendar.app.google/TVanDkYEdQWnCiaS9" class="btn btn-primary" target="_blank" rel="noopener">Book an intro call</a>
+      <a href="mailto:Ash@remotefinancepartners.com" class="btn btn-ghost">Email Ash directly</a>
+    </div>
+  </div>
+</section>
+
+<!-- SOUND FAMILIAR -->
+<section id="problem">
+  <div class="wrap two-col">
+    <div>
+      <span class="eyebrow">Sound familiar?</span>
+      <h2>You've grown past what you can see.</h2>
+      <p>When the business was smaller, you knew every job, every customer and every van. Then it grew. More crews, more sites, more suppliers, more people between you and the work. Nobody is doing anything wrong. There is just more happening than any one person can keep an eye on, and that includes you.</p>
+      <p>So the problems find you instead.</p>
+      <ul class="rfp-list">
+        <li>Jobs get finished but never invoiced.</li>
+        <li>Hire equipment stays on charge weeks after it left site.</li>
+        <li>Agency hours on the invoice don't match the shifts anyone remembers.</li>
+        <li>Stock moves between locations and never gets recorded properly.</li>
+        <li>A certificate lapses and you find out when a client asks for it.</li>
+        <li>The figures don't agree at month end, and nobody can say why.</li>
       </ul>
-      <a class="btn btn-primary" href="https://calendar.app.google/TVanDkYEdQWnCiaS9">Book an intro call</a>
     </div>
-  </header>
-
-  <main id="main">
-
-    <section class="hero">
-      <div class="wrap">
-        <h1>Your business shouldn't need you at 6am on a Sunday.</h1>
-        <p class="lede">I help multi-site owner-operators find where the business is losing money, fix it, and get their weekends back.</p>
-        <ul class="benefits" aria-label="What you get">
-          <li>Clear numbers</li>
-          <li>Every site running the same way</li>
-          <li>No single point of failure</li>
-        </ul>
-       <p class="byline"><img src="/ash-abraham.jpg" alt="Ash Abraham" width="44" height="44">Ash Abraham, Founder @ Remote Finance Partners</p>
-        <p class="promise">No new software. No new hires. No long-term dependency on us.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://calendar.app.google/TVanDkYEdQWnCiaS9">Book an intro call</a>
-          <a class="btn btn-secondary" href="#what-we-do">How it works</a>
+    <div>
+      <div class="moments">
+        <div class="moment">
+          <span class="time">6am on a Sunday</span>
+          <p>Your phone goes and you're out the door before the kids are up.</p>
+        </div>
+        <div class="moment">
+          <span class="time">9pm on a Wednesday</span>
+          <p>You're still at the kitchen table chasing a supplier, checking an invoice, or fixing something that should have been caught on Monday.</p>
         </div>
       </div>
-    </section>
+      <p class="kicker">You didn't build the business to be its emergency contact.</p>
+    </div>
+  </div>
+</section>
 
-    <section class="problem" aria-labelledby="problem-title">
-      <div class="wrap split">
-        <div>
-          <span class="kicker">Sound familiar?</span>
-          <h2 id="problem-title">You've added sites. The way the business runs hasn't caught up.</h2>
-          <p>It's rarely the people, and it's rarely the software. Your team are solving problems in real time with the information they have. The business simply grew faster than its systems.</p>
-        </div>
-        <ul class="ruled">
-          <li>Every site does the same job its own way.</li>
-          <li>Stock, cash or work moves between sites and never gets recorded properly.</li>
-          <li>The figures don't agree at month end, and nobody can say why.</li>
-          <li>One person holds the whole routine in their head.</li>
-          <li>Your phone goes at 6am on a Sunday, and you're out the door before the kids are up.</li>
-        </ul>
+<!-- WHO WE WORK WITH -->
+<section class="bg-off" id="who">
+  <div class="wrap">
+    <span class="eyebrow">Who we work with</span>
+    <h2>Built for businesses where the work happens away from the office.</h2>
+    <p class="lede">Usually between £1m and £15m turnover, owner-run, and growing faster than the back office behind it.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="sector-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
+        <h3>Facilities management</h3>
+        <p>Reactive jobs closed on site but never billed. Subcontractor insurance and certificates nobody is tracking. Planned maintenance visits that slip without anyone noticing.</p>
       </div>
-    </section>
-
-    <section class="what" id="what-we-do" aria-labelledby="what-title">
-      <div class="wrap">
-        <span class="kicker">What we do</span>
-        <h2 id="what-title">We protect your profit, site by site.</h2>
-        <p class="lede">We map how your business actually runs across every location, find the gaps, trace each one to its root cause and agree the fix with you. Then we work alongside your team for three to six months to put it in place and measure the difference.</p>
-        <p class="straight">If we can help, we'll show you how. If we can't, we'll tell you straight.</p>
-
-        <div class="ppp">
-          <h3>People, process, platform. In that order.</h3>
-          <ol class="steps">
-            <li>
-              <span class="step-num" aria-hidden="true">1</span>
-              <span class="step-title">People</span>
-              <p>Who does what, who checks it, and who owns it when it goes wrong. We free up capacity so nothing depends on one person.</p>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">2</span>
-              <span class="step-title">Process</span>
-              <p>We find where information is re-keyed, delayed or lost between sites, and write the fix in plain language your team will actually follow.</p>
-            </li>
-            <li>
-              <span class="step-num" aria-hidden="true">3</span>
-              <span class="step-title">Platform</span>
-              <p>Last, not first. Nine times out of ten the answer is the system you already own, set up properly.</p>
-            </li>
-          </ol>
-        </div>
+      <div class="card">
+        <div class="sector-icon"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l8-6 8 6v10M10 20v-5h4v5"/></svg></div>
+        <h3>Construction</h3>
+        <p>Variations agreed on site that never make it onto an application for payment. Plant left on hire after the job has moved on. Materials late, so crews stand idle.</p>
       </div>
-    </section>
-
-    <section class="case" id="case-study" aria-labelledby="case-title">
-      <div class="wrap">
-        <div class="case-intro">
-          <span class="kicker">Recent case study</span>
-          <h2 id="case-title">A ten-yard distributor in Northern Ireland.</h2>
-          <p>Stable and profitable, with a back office of four people. Only one of them could run the daily routine.</p>
-        </div>
-
-        <div class="case-body">
-          <div class="grid-panel">
-            <figure>
-              <div class="grid" data-focus="all" role="img" aria-label="Grid of 54 activities: 15 with no owner, 12 resting on one person, 27 others.">
-          <span class="cell c-none"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-single"></span>
-          <span class="cell c-single"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-single"></span>
-          <span class="cell c-single"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-single"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-single"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-single"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-single"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-single"></span>
-          <span class="cell c-single"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-single"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-single"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-none"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-          <span class="cell c-own"></span>
-              </div>
-              <ul class="legend">
-                <li><span class="cell c-none" aria-hidden="true"></span>15 activities with no owner</li>
-                <li><span class="cell c-single" aria-hidden="true"></span>12 resting on one person</li>
-                <li><span class="cell c-own" aria-hidden="true"></span>27 other activities</li>
-              </ul>
-              <figcaption>Each square is one of the 54 activities that keep the business running.</figcaption>
-            </figure>
-          </div>
-
-          <div class="findings">
-            <article class="finding" data-focus="all">
-              <span class="kicker">What we found</span>
-              <p class="stat"><span class="stat-figure">54</span><span class="stat-label">activities</span></p>
-              <p>We mapped the 54 activities that keep this distributor running, day to day and month to month.</p>
-              <ul>
-                <li>Sales were inferred from a nightly count, so no variance could ever show up.</li>
-                <li>Transfers between sites were put through as sales and returns, so stock moving between two of the company's own yards looked identical to stock leaving the business.</li>
-                <li>Notes were written in seven different formats across ten yards.</li>
-              </ul>
-              <div class="actions">
-                <a class="btn btn-light" href="https://calendar.app.google/TVanDkYEdQWnCiaS9">Book an intro call</a>
-              </div>
-            </article>
-
-            <article class="finding" data-focus="none">
-              <span class="kicker">What we found</span>
-              <p class="stat"><span class="stat-figure">27.8%</span><span class="stat-label">had no owner</span></p>
-              <p>15 of those 54 activities had nobody responsible for them. More than one in four of the jobs keeping the business alive were done by whoever noticed, or not at all.</p>
-              <p>We shadowed the daily routine end to end before changing anything. Then we wrote a procedure the yards actually work to: one recording convention, a standard yard sheet, a daily cut-off, and the judgement calls written down alongside the steps.</p>
-              <p class="emph">No new software. Just a simple file that records a transfer as a transfer.</p>
-              <div class="actions">
-                <a class="btn btn-light" href="https://calendar.app.google/TVanDkYEdQWnCiaS9">Book an intro call</a>
-              </div>
-            </article>
-
-            <article class="finding" data-focus="single">
-              <span class="kicker">What we found</span>
-              <p class="stat"><span class="stat-figure">22.2%</span><span class="stat-label">rested on one person</span></p>
-              <p>A further 12 activities depended on a single member of staff. If they were off sick, on holiday or handed in their notice, nobody else could pick up the work.</p>
-              <p class="emph">The routine now runs to a written standard, and more than one person can run it.</p>
-              <p>We now provide their daily reconciliation, exception management and reporting, with eight measures baselined at the start and reported monthly.</p>
-              <div class="actions">
-                <a class="btn btn-light" href="https://calendar.app.google/TVanDkYEdQWnCiaS9">Book an intro call</a>
-              </div>
-            </article>
-          </div>
-        </div>
+      <div class="card">
+        <div class="sector-icon"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="14" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
+        <h3>Haulage and logistics</h3>
+        <p>Waiting time and extra drops that go unbilled. Proof of delivery chased weeks after the run. Vehicle and driver checks that live in one person's diary.</p>
       </div>
-    </section>
-
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap">
-        <div>
-          <img class="portrait" src="/ash-abraham.jpg" alt="Ash Abraham, founder of Remote Finance Partners" width="240" height="240" loading="lazy">
-          <p class="portrait-caption">Ash Abraham<span>Founder, Remote Finance Partners</span></p>
-        </div>
-        <div>
-        <span class="kicker">Why I do this</span>
-        <h2 id="about-title">I learned to fix problems at the source.</h2>
-        <p>At Amazon, I worked with the quality teams in the middle mile, the part of the network that moves stock between sites. Every day, exceptions came in: things that hadn't gone to plan. I'd dig into the data, find the problems that kept repeating, and bring the teams involved together to fix them with better workflow, so the same issue didn't come back the next day.</p>
-        <p>At Track24, a tech and security scale-up, I reported directly to the COO and my job was to make the business run leaner. I mapped how work actually moved through the company, end to end, before touching anything. Only then did we change the systems, and the result was less manual work, lower costs and numbers leadership could actually trust.</p>
-        <p class="closer">When the same fire keeps starting, you don't need a better firefighter. You need to find where it starts.</p>
-        <p>Most growing businesses don't need more software or more people. They need clarity on the numbers, and a routine that doesn't live in one person's head, or yours.</p>
-        </div>
+      <div class="card">
+        <div class="sector-icon"><svg viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V5h8v15z"/></svg></div>
+        <h3>Manufacturing</h3>
+        <p>Supplier deliveries that slip without warning, holding up orders already promised. Overtime and agency costs that creep up month after month. Stock counts that never quite match the system.</p>
       </div>
-    </section>
-
-    <section class="who" id="who-we-work-with" aria-labelledby="who-title">
-      <div class="wrap">
-        <span class="kicker">Who we work with</span>
-        <h2 id="who-title">Owner-operators running more than one site.</h2>
-        <p>Yards, depots, branches, shops, kitchens, warehouses. If you run more than one location and you're still the person everything comes back to, we should talk. </p>
-        <p>If one name keeps coming up every time someone asks how something works, that's worth a conversation before it becomes a succession problem. Especially if that name is yours.</p>
+      <div class="card">
+        <div class="sector-icon"><svg viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
+        <h3>Print</h3>
+        <p>Reprints, rush charges and extra proofs that never get added to the invoice. Paper and materials ordered late. Jobs scheduled before the artwork is approved.</p>
       </div>
-    </section>
-
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <span class="kicker">Talk to us</span>
-        <h2 id="contact-title">A straight conversation about what's not working.</h2>
-        <p>A 30-minute intro call. If we're not the right fit, we'll say so. Either way, you'll leave knowing where to look first.</p>
-        <div class="actions">
-          <a class="btn btn-light" href="https://calendar.app.google/TVanDkYEdQWnCiaS9">Book an intro call</a>
-          <a class="btn btn-outline-light" href="mailto:Ash@remotefinancepartners.com">Email Ash directly</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <strong>Remote Finance Partners</strong>
-      <div class="legal">
-        <a href="/privacy.html">Privacy Policy</a>
-        <span>A trading name of Brilserve Ltd</span>
-        <span>Company No. 08590849</span>
-        <span>Registered in England &amp; Wales</span>
+      <div class="card">
+        <div class="sector-icon"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
+        <h3>Wholesale and distribution</h3>
+        <p>Short deliveries and damaged stock with no credit chased. Transfers between depots that look like sales. Trade accounts paying later every quarter.</p>
       </div>
     </div>
-  </footer>
+    <p class="after-grid">If you recognise your business here, or something close to it, we should talk.</p>
+  </div>
+</section>
 
-  <script>
-    (function () {
-      var grid = document.querySelector('.grid');
-      var findings = document.querySelectorAll('.finding[data-focus]');
-      if (!grid || !('IntersectionObserver' in window)) return;
-      var wide = window.matchMedia('(min-width: 900px)');
-      var io = new IntersectionObserver(function (entries) {
-        if (!wide.matches) { grid.setAttribute('data-focus', 'all'); return; }
-        entries.forEach(function (e) {
-          if (e.isIntersecting) grid.setAttribute('data-focus', e.target.getAttribute('data-focus'));
-        });
-      }, { rootMargin: '-45% 0px -45% 0px' });
-      findings.forEach(function (f) { io.observe(f); });
-    })();
-  </script>
+<!-- WHAT WE DO -->
+<section id="how">
+  <div class="wrap">
+    <div class="narrow">
+      <span class="eyebrow">What we do</span>
+      <h2>We protect your profit, one problem at a time.</h2>
+      <p>We look at how the work actually moves through your business, from the job or the order through to the invoice and the cash. We find the gaps, trace each one to its root cause and agree the fix with you. Then we put it in place with your team. If you'd rather not run it yourselves, we keep running it for you.</p>
+      <p class="straight">If we can help, we'll show you how. If we can't, we'll tell you straight.</p>
+    </div>
+    <h2 style="margin-top:56px">People, process, platform. In that order.</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <h3>People</h3>
+        <p>Who does what, who checks it, and who owns it when it goes wrong. We free up capacity so nothing depends on one person, including you.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Process</h3>
+        <p>We find where information is re-keyed, delayed or lost between the site, the yard, the van and the office, and write the fix in plain language your team will actually follow.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Platform</h3>
+        <p>Last, not first. Nine times out of ten the answer is the system you already own, set up properly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ELEPHANT -->
+<section class="bg-off" id="services">
+  <div class="wrap">
+    <div class="narrow">
+      <span class="eyebrow">One bite at a time</span>
+      <h2>How do you eat an elephant?</h2>
+      <p class="lede"><strong>One bite at a time.</strong></p>
+      <p>Most owners know money is slipping through somewhere. Fixing all of it at once usually means a big project, a new hire, or new software that nobody has time to set up. So we start small. Pick the problem that's costing you most and hand it to us. We run it every week and show you what it's brought back or stopped from happening.</p>
+    </div>
+
+    <div class="offer-group">
+      <span class="group-label">Money in</span>
+      <h3>You've done the work. You haven't been paid for all of it.</h3>
+      <div class="offers">
+        <a class="lever-card" href="/credit-control/">
+          <h4>Credit control and overdue invoices</h4>
+          <p>We chase invoices your customers have already agreed, in your name, politely and persistently, and never with threats of legal action. You pay a share of what we bring in.</p>
+          <span class="more">Find out more</span>
+        </a>
+        <a class="lever-card" href="/unbilled-work-recovery/">
+          <h4>Unbilled work recovery</h4>
+          <p>Jobs get finished and extras get approved, but some of it never makes it onto an invoice. We match the work to the invoices and pull together what your team needs to bill what was missed.</p>
+          <span class="more">Find out more</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="offer-group">
+      <span class="group-label">Costs down</span>
+      <h3>You're paying for things you shouldn't be.</h3>
+      <div class="offers">
+        <a class="lever-card" href="/supplier-overpayments/">
+          <h4>Supplier overpayments and credits</h4>
+          <p>We go through your supplier statements, find duplicate payments and credits you never used, and keep at it until the money comes back or the credit is applied.</p>
+          <span class="more">Find out more</span>
+        </a>
+        <a class="lever-card" href="/plant-hire-charges/">
+          <h4>Plant and equipment hire charges</h4>
+          <p>We check hire invoices against the rates you agreed and the dates kit actually went off hire, then challenge anything that's wrong.</p>
+          <span class="more">Find out more</span>
+        </a>
+        <a class="lever-card" href="/agency-labour/">
+          <h4>Agency labour and timesheets</h4>
+          <p>We check the hours, overtime and rates you're billed against the shifts that were actually approved, then sort out any differences with the agency and your site manager.</p>
+          <span class="more">Find out more</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="offer-group">
+      <span class="group-label">Problems caught early</span>
+      <h3>You're hearing about problems too late.</h3>
+      <div class="offers">
+        <a class="lever-card" href="/supplier-follow-up/">
+          <h4>Supplier order and delivery follow-up</h4>
+          <p>We call your suppliers to confirm what's outstanding and when it's arriving, and tell you early if anything puts a customer promise at risk.</p>
+          <span class="more">Find out more</span>
+        </a>
+        <a class="lever-card" href="/job-readiness/">
+          <h4>Job readiness checks</h4>
+          <p>Before a job goes ahead, we check that the parts, people, purchase orders and approvals are in place. We chase what's missing and tell the scheduler which jobs need a decision.</p>
+          <span class="more">Find out more</span>
+        </a>
+        <a class="lever-card" href="/compliance-tracking/">
+          <h4>Compliance and renewal tracking</h4>
+          <p>We keep track of the certificates, inspections, licences and insurances your business relies on, chase renewals before they run out, and flag anything overdue to whoever's responsible.</p>
+          <span class="more">Find out more</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="rfp-callout">
+      <h3>Software tells you there's a problem. You don't have time to see it through.</h3>
+      <p>Most tools will flag an overdue invoice, a timesheet that doesn't add up or a certificate about to expire. Then someone has to chase it, check it was dealt with, and chase again when it wasn't. That someone usually ends up being you. We take the whole thing off your plate, from the first chase to the final fix, and only come to you with the decisions that need you. It costs around what you'd pay for the software alone.</p>
+    </div>
+
+    <div class="start-bite">
+      <p><strong>Start with one bite.</strong> Tell us which of these is costing you most, and we'll show you what it looks like in your business.</p>
+      <div class="btn-row">
+        <a href="https://calendar.app.google/TVanDkYEdQWnCiaS9" class="btn btn-primary" target="_blank" rel="noopener">Book an intro call</a>
+        <a href="mailto:Ash@remotefinancepartners.com" class="btn btn-ghost">Email Ash directly</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section id="case-study" class="case">
+  <div class="wrap">
+    <span class="eyebrow">Recent case study</span>
+    <h2>A ten-yard distributor in Northern Ireland.</h2>
+    <p class="lede">Stable and profitable, with a back office of four people. Only one of them could run the daily routine.</p>
+
+    <div class="case-grid">
+      <div class="squares-wrap">
+        <div class="grid" id="caseGrid" data-focus="all" role="img" aria-label="Grid of 54 activities: 15 with no owner, 12 resting on one person, 27 others.">
+          <span class="cell c-none"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-single"></span>
+          <span class="cell c-single"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-single"></span>
+          <span class="cell c-single"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-single"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-single"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-single"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-single"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-single"></span>
+          <span class="cell c-single"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-single"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-single"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-none"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+          <span class="cell c-own"></span>
+        </div>
+        <ul class="legend">
+          <li><span class="cell c-none" aria-hidden="true"></span>15 activities with no owner</li>
+          <li><span class="cell c-single" aria-hidden="true"></span>12 resting on one person</li>
+          <li><span class="cell c-own" aria-hidden="true"></span>27 other activities</li>
+        </ul>
+        <p class="squares-note">Each square is one of the 54 activities that keep the business running.</p>
+      </div>
+
+      <div>
+        <div class="finding" data-focus="all">
+          <span class="label">What we found</span>
+          <div class="stat">54</div>
+          <p class="stat-sub">activities</p>
+          <p>We mapped the 54 activities that keep this distributor running, day to day and month to month.</p>
+          <ul class="rfp-list">
+            <li>Sales were inferred from a nightly count, so no variance could ever show up.</li>
+            <li>Transfers between yards were put through as sales and returns, so stock moving between two of the company's own yards looked identical to stock leaving the business.</li>
+            <li>Notes were written in seven different formats across ten yards.</li>
+          </ul>
+        </div>
+
+        <div class="finding" data-focus="none">
+          <span class="label">What we found</span>
+          <div class="stat">27.8%</div>
+          <p class="stat-sub">had no owner</p>
+          <p>15 of those 54 activities had nobody responsible for them. More than one in four of the jobs keeping the business alive were done by whoever noticed, or not at all.</p>
+          <p>We shadowed the daily routine end to end before changing anything. Then we wrote a procedure the yards actually work to: one recording convention, a standard yard sheet, a daily cut-off, and the judgement calls written down alongside the steps.</p>
+          <p class="case-strong">No new software. Just a simple file that records a transfer as a transfer.</p>
+        </div>
+
+        <div class="finding" data-focus="single">
+          <span class="label">What we found</span>
+          <div class="stat">22.2%</div>
+          <p class="stat-sub">rested on one person</p>
+          <p>A further 12 activities depended on a single member of staff. If they were off sick, on holiday or handed in their notice, nobody else could pick up the work.</p>
+          <p>The routine now runs to a written standard, and more than one person can run it.</p>
+          <p>We now provide their daily reconciliation, exception management and reporting, with eight measures baselined at the start and reported monthly.</p>
+          <div class="btn-row">
+            <a href="https://calendar.app.google/TVanDkYEdQWnCiaS9" class="btn btn-primary" target="_blank" rel="noopener">Book an intro call</a>
+            <a href="mailto:Ash@remotefinancepartners.com" class="btn btn-ghost">Email Ash directly</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SELLING SIGNPOST -->
+<section class="sell-band">
+  <div class="wrap sell-band-inner">
+    <div>
+      <span class="eyebrow">Selling your business</span>
+      <h3>Thinking of selling in the next few years?</h3>
+      <p>Buyers pay for what the business can prove without you in the room. We help you get there before they look.</p>
+    </div>
+    <a href="/selling-your-business/" class="text-link">How we get a business ready to sell</a>
+  </div>
+</section>
+
+<!-- WHY I DO THIS -->
+<section id="about">
+  <div class="wrap why-grid">
+    <div class="portrait-wrap">
+      <img class="portrait" src="/ash-abraham.jpg" alt="Ash Abraham, founder of Remote Finance Partners" width="240" height="240" loading="lazy">
+      <p class="portrait-caption">Ash Abraham<span>Founder, Remote Finance Partners</span></p>
+    </div>
+    <div>
+      <span class="eyebrow">Why I do this</span>
+      <h2>I learned to fix problems at the source.</h2>
+      <p>At Amazon, I worked with the quality teams in the middle mile, the part of the network that moves stock between sites. Every day, exceptions came in: things that hadn't gone to plan. I'd dig into the data, find the problems that kept repeating, and bring the teams involved together to fix them with better workflow, so the same issue didn't come back the next day.</p>
+      <p>At Track24, a tech and security scale-up, I reported directly to the COO and my job was to make the business run leaner. I mapped how work actually moved through the company, end to end, before touching anything. Only then did we change the systems, and the result was less manual work, lower costs and numbers leadership could actually trust.</p>
+      <blockquote>When the same fire keeps starting, you don't need a better firefighter. You need to find where it starts.</blockquote>
+      <p>Most growing businesses don't need more software or more people. They need to see what's happening again, and a routine that doesn't live in one person's head, or yours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="bg-off" id="partners">
+  <div class="wrap">
+    <div class="narrow">
+      <span class="eyebrow">Partners</span>
+      <h2>You advise. We do the work.</h2>
+      <p>You see the problems in your clients' businesses before anyone else does. The overdue invoices, the numbers nobody trusts, the owner who can't step back. You tell them what needs to change. The hard part is getting it done, because they don't have the time or the people to do it.</p>
+      <p>That's where we come in. We put the fix in place and keep it running, so your advice actually turns into results.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Accountants and bookkeepers</h3>
+        <p>Your clients' records are only as good as what happens on site. We fix the recording at the source, chase their debtors and tidy their supplier accounts, so the work that reaches you is cleaner and your clients pay on time.</p>
+      </div>
+      <div class="card">
+        <h3>Fractional CFOs and FDs</h3>
+        <p>You set the plan and the targets. We run the credit control, the reconciliations and the follow-up that make the plan happen, without you having to manage the detail.</p>
+      </div>
+      <div class="card">
+        <h3>Business brokers and M&amp;A advisers</h3>
+        <p>Some clients aren't ready to sell, or have been put off by the price they were offered. We make the business saleable over the following year, then hand it back to you in better shape to take to market.</p>
+      </div>
+      <div class="card">
+        <h3>Business coaches and EOS implementers</h3>
+        <p>You build the accountability. We give your clients the capacity to deliver on it, by putting owners, measures and routines in place across the operational side of the business.</p>
+      </div>
+      <div class="card">
+        <h3>Commercial finance and invoice finance brokers</h3>
+        <p>Lenders look closely at the debtor book. We clean it up and keep it clean, which makes your clients easier to lend to and lets them borrow more against it.</p>
+      </div>
+      <div class="card">
+        <h3>Software resellers and implementation partners</h3>
+        <p>New systems fail when the process behind them doesn't work. We sort out who does what and how it gets recorded, so the system you install actually gets used.</p>
+      </div>
+    </div>
+    <div class="promise">
+      <p><strong>Our promise to partners:</strong> we don't do accounts, tax, legal or strategic advice, and we won't go after your client relationship. You stay their adviser. We're the team that gets things done.</p>
+    </div>
+    <div class="btn-row">
+      <a href="https://calendar.app.google/TVanDkYEdQWnCiaS9" class="btn btn-primary" target="_blank" rel="noopener">Book an intro call</a>
+      <a href="mailto:Ash@remotefinancepartners.com" class="btn btn-ghost">Email Ash directly</a>
+    </div>
+  </div>
+</section>
+
+<!-- TALK TO US -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-block">
+      <span class="cta-label">Talk to Us</span>
+      <h2>A straight conversation about what's not working.</h2>
+      <p>A 30-minute intro call. Either way, you'll leave knowing where to look first.</p>
+      <div class="btn-row">
+        <a href="https://calendar.app.google/TVanDkYEdQWnCiaS9" class="btn btn-primary" target="_blank" rel="noopener">Book an intro call</a>
+        <a href="mailto:Ash@remotefinancepartners.com" class="btn btn-ghost">Email Ash directly</a>
+      </div>
+      <p class="cta-small">A straight conversation. If we are not the right fit, we will say so.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot">
+    <a href="/" class="logo">Remote Finance <span>Partners</span></a>
+    <div class="foot-right">
+      <a href="/privacy.html">Privacy Policy</a><br>
+      A trading name of Brilserve Ltd · Company No. 08590849 · Registered in England &amp; Wales
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Case study: highlight squares for the finding in view (desktop only)
+  var grid = document.getElementById('caseGrid');
+  var findings = document.querySelectorAll('.finding[data-focus]');
+  if (grid && 'IntersectionObserver' in window){
+    var wide = window.matchMedia('(min-width: 981px)');
+    var io = new IntersectionObserver(function(entries){
+      if (!wide.matches){ grid.setAttribute('data-focus','all'); return; }
+      entries.forEach(function(e){
+        if (e.isIntersecting) grid.setAttribute('data-focus', e.target.getAttribute('data-focus'));
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    findings.forEach(function(f){ io.observe(f); });
+  }
+
+  // Mobile menu
+  var nav = document.getElementById('siteNav');
+  var toggle = document.getElementById('menuToggle');
+  toggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // Services dropdown (click for touch and mobile)
+  var drop = document.getElementById('servicesDrop');
+  var dropBtn = drop.querySelector('button');
+  dropBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = drop.classList.toggle('open');
+    dropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(e){
+    if (!drop.contains(e.target)){
+      drop.classList.remove('open');
+      dropBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  // Close mobile menu after tapping an in-page link
+  nav.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
 </body>
 </html>
