@@ -61,11 +61,16 @@
     h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
     p { margin: 0 0 1em; max-width: 62ch; }
     .kicker {
-      display: block;
-      font-weight: 600;
-      font-size: 1rem;
+      display: inline-block;
+      font-weight: 700;
+      font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      line-height: 1.2;
       color: var(--green);
-      margin-bottom: .9rem;
+      padding-left: 14px;
+      border-left: 5px solid currentColor;
+      margin-bottom: 1.1rem;
     }
     .lede { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; max-width: 40ch; }
 
@@ -109,6 +114,14 @@
       .site-nav { order: 3; width: 100%; gap: 1.25rem; }
     }
     @media (max-width: 480px) { .wordmark { font-size: 1.15rem; line-height: 1.15; } }
+
+    /* On-this-page links */
+    .gn-sub { border-top: 1px solid #DDE3EA; background: #F4F7F5; }
+    .gn-sub-inner { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; height: 48px; align-items: center; }
+    .gn-sub-inner::-webkit-scrollbar { display: none; }
+    .gn-sub a { font-size: .92rem; font-weight: 600; color: var(--navy); white-space: nowrap; padding: 4px 0; border-bottom: 2px solid transparent; text-decoration: none; }
+    .gn-sub a:hover, .gn-sub a.current { color: var(--green); border-bottom-color: var(--green); }
+    section[id] { scroll-margin-top: 120px; }
 
     /* Sections */
     section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
@@ -166,7 +179,7 @@
     .blockers-body { display: grid; gap: 3rem; }
     @media (min-width: 900px) {
       .blockers-body { grid-template-columns: minmax(300px, 5fr) 7fr; gap: 5rem; }
-      .grid-panel { position: sticky; top: 2rem; align-self: start; }
+      .grid-panel { position: sticky; top: 150px; align-self: start; }
     }
     .grid-panel figure { margin: 0; }
     .ledger {
@@ -360,6 +373,17 @@
         <li><a href="https://calendar.app.google/TVanDkYEdQWnCiaS9" class="gn-cta" target="_blank" rel="noopener">Book an intro call</a></li>
       </ul>
     </div>
+  <nav class="gn-sub" aria-label="On this page">
+      <div class="gn-wrap gn-sub-inner">
+        <a href="#problem">What we see</a>
+        <a href="#costs">What it costs</a>
+        <a href="#what-we-do">What we do</a>
+        <a href="#blockers">Keeping it in date</a>
+        <a href="#who">Who it&#x27;s for</a>
+        <a href="#partners">Partnerships</a>
+        <a href="#contact">Talk to us</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main">
@@ -382,10 +406,10 @@
       </div>
     </section>
 
-    <section class="problem" aria-labelledby="problem-title">
+    <section class="problem" id="problem" aria-labelledby="problem-title">
       <div class="wrap split">
         <div>
-          <span class="kicker">Sound familiar?</span>
+          <span class="kicker">What we see with clients</span>
           <h2 id="problem-title">It&#x27;s all in someone&#x27;s diary. Or nobody&#x27;s.</h2>
           <p>Renewal dates are spread across inboxes, folders and memories.</p>
         </div>
@@ -398,7 +422,7 @@
       </div>
     </section>
 
-    <section class="costs" aria-labelledby="costs-title">
+    <section class="costs" id="costs" aria-labelledby="costs-title">
       <div class="wrap">
         <span class="kicker">What it's costing you</span>
         <h2 id="costs-title">Lapsed compliance costs you three ways.</h2>
@@ -452,7 +476,7 @@
       </div>
     </section>
 
-    <section class="blockers" aria-labelledby="blockers-title">
+    <section class="blockers" id="blockers" aria-labelledby="blockers-title">
       <div class="wrap">
         <div class="blockers-intro">
           <span class="kicker">Keeping it in date</span>
@@ -497,7 +521,7 @@
       </div>
     </section>
 
-    <section class="who" aria-labelledby="who-title">
+    <section class="who" id="who" aria-labelledby="who-title">
       <div class="wrap">
         <span class="kicker">Who this is for</span>
         <h2 id="who-title">For businesses where one missing certificate can stop work.</h2>
@@ -505,9 +529,9 @@
       </div>
     </section>
 
-    <section class="partners" aria-labelledby="partners-title">
+    <section class="partners" id="partners" aria-labelledby="partners-title">
       <div class="wrap">
-        <span class="kicker">For accountants and advisers</span>
+        <span class="kicker">Partnerships – for accountants and advisers</span>
         <h2 id="partners-title">You advise. We do the work.</h2>
         <p class="closer">You tell your clients what needs to change. We put it in place and keep it running.</p>
         <div class="actions">
@@ -572,6 +596,12 @@
 t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});
 b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
 document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();
+</script>
+<script>
+(function(){var links=document.querySelectorAll('.gn-sub a');if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('current')});var a=map[e.target.id];if(a){a.classList.add('current');var b=a.parentNode;b.scrollLeft=a.offsetLeft-b.clientWidth/2+a.offsetWidth/2}}})},{rootMargin:'-40% 0px -55% 0px'});
+Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});})();
 </script>
 </body>
 </html>
