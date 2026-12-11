@@ -35,7 +35,7 @@ p{margin-bottom:16px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 section{padding:88px 0}
 .bg-off{background:var(--off)}
-.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.eyebrow{display:inline-block;font-size:clamp(1.05rem,1.8vw,1.3rem);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:16px;padding-left:14px;border-left:5px solid var(--green);line-height:1.2}
 .lede{font-size:1.15rem;max-width:760px}
 .narrow{max-width:760px}
 
@@ -92,12 +92,11 @@ section{padding:88px 0}
 .bg-off .rfp-list li{background:var(--white)}
 
 /* Pain */
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.moments{display:grid;gap:16px;margin-top:8px}
-.moment{background:var(--navy);color:#C9D3E0;border-radius:var(--radius);padding:28px}
-.moment .time{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--white);display:block;margin-bottom:6px}
-.moment p{margin:0}
-.kicker{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--navy);margin-top:26px}
+.pain-table{width:100%;border-collapse:collapse;margin-top:28px;font-size:1.02rem;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.pain-table th{background:var(--navy);color:var(--white);text-align:left;padding:14px 20px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.pain-table td{padding:14px 20px;border-top:1px solid var(--border);vertical-align:top}
+.pain-table td:first-child{font-weight:600;color:var(--navy);border-left:4px solid var(--green)}
+.pain-table tbody tr:nth-child(even) td{background:var(--off)}
 
 /* Sectors */
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
@@ -136,7 +135,7 @@ section{padding:88px 0}
 .case-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start;margin-top:40px}
 .case{background:var(--navy);color:#E4ECE7}
 .case h2{color:var(--white)}
-.case .eyebrow{color:var(--sage)}
+.case .eyebrow{color:var(--sage);border-left-color:var(--sage)}
 .case .lede{color:var(--sage)}
 .squares-wrap{position:sticky;top:96px}
 .grid{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;max-width:440px}
@@ -164,7 +163,7 @@ section{padding:88px 0}
 .sell-band-inner{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
 .sell-band h3{font-size:1.6rem;margin-bottom:8px}
 .sell-band p{margin:0;max-width:620px}
-.sell-band .eyebrow{color:var(--green-dk)}
+.sell-band .eyebrow{color:var(--green-dk);border-left-color:var(--green-dk)}
 .text-link{font-weight:700;color:var(--navy);border-bottom:2px solid var(--green);padding-bottom:2px;white-space:nowrap}
 .text-link::after{content:" \2192"}
 .text-link:hover{color:var(--green)}
@@ -305,34 +304,21 @@ footer{border-top:1px solid var(--border);padding:34px 0}
 
 <!-- SOUND FAMILIAR -->
 <section id="problem">
-  <div class="wrap two-col">
-    <div>
-      <span class="eyebrow">Sound familiar?</span>
-      <h2>You've grown past what you can see.</h2>
-      <p>When the business was smaller, you knew every job, every customer and every van. Then it grew. More crews, more sites, more suppliers, more people between you and the work. Nobody is doing anything wrong. There is just more happening than any one person can keep an eye on, and that includes you.</p>
-      <p>So the problems find you instead.</p>
-      <ul class="rfp-list">
-        <li>Jobs get finished but never invoiced.</li>
-        <li>Hire equipment stays on charge weeks after it left site.</li>
-        <li>Agency hours on the invoice don't match the shifts anyone remembers.</li>
-        <li>Stock moves between locations and never gets recorded properly.</li>
-        <li>A certificate lapses and you find out when a client asks for it.</li>
-        <li>The figures don't agree at month end, and nobody can say why.</li>
-      </ul>
-    </div>
-    <div>
-      <div class="moments">
-        <div class="moment">
-          <span class="time">6am on a Sunday</span>
-          <p>Your phone goes and you're out the door before the kids are up.</p>
-        </div>
-        <div class="moment">
-          <span class="time">9pm on a Wednesday</span>
-          <p>You're still at the kitchen table chasing a supplier, checking an invoice, or fixing something that should have been caught on Monday.</p>
-        </div>
-      </div>
-      <p class="kicker">You didn't build the business to be its emergency contact.</p>
-    </div>
+  <div class="wrap">
+    <span class="eyebrow">Sound familiar? What we see with clients</span>
+    <h2>You've grown past what you can see.</h2>
+    <p class="lede">More crews, sites and suppliers than one person can keep track of. So the problems find you instead.</p>
+    <table class="pain-table">
+      <thead><tr><th scope="col">What happens</th><th scope="col">What it costs you</th></tr></thead>
+      <tbody>
+        <tr><td>Jobs get finished but never invoiced</td><td>Work you've done for free</td></tr>
+        <tr><td>Hire equipment stays on charge after it leaves site</td><td>Paying for kit nobody is using</td></tr>
+        <tr><td>Agency hours don't match the shifts worked</td><td>Overpaying for labour</td></tr>
+        <tr><td>Stock moves between locations unrecorded</td><td>Stock figures you can't trust</td></tr>
+        <tr><td>A certificate lapses unnoticed</td><td>Found out when a client asks</td></tr>
+        <tr><td>Month-end figures don't agree</td><td>Decisions made on the wrong numbers</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
