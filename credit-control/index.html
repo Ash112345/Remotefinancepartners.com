@@ -148,7 +148,7 @@
     /* Numbered steps */
     .steps { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 2rem; }
     @media (min-width: 800px) { .steps { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; } }
-    @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } .steps.steps-3 { grid-template-columns: repeat(3, 1fr); } }
     .steps li { border-top: 2px solid var(--navy); padding-top: 1.25rem; }
     .step-num {
       display: block; font-family: var(--display); font-weight: 700;
@@ -372,7 +372,7 @@
       <div class="wrap">
         <span class="kicker">What it's costing you</span>
         <h2 id="costs-title">Late cash hits you three ways.</h2>
-        <ol class="steps">
+        <ol class="steps steps-3">
           <li>
             <span class="step-num" aria-hidden="true">1</span>
             <span class="step-title">Lower margins</span>
