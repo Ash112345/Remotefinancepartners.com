@@ -103,6 +103,10 @@ section{padding:88px 0}
 .card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
 .card h3{font-size:1.2rem}
 .card p{font-size:.97rem;margin:0}
+.sectors .card{display:flex;align-items:center;gap:16px;padding:22px 24px}
+.sectors .card h3{margin:0;font-size:1.25rem}
+.sectors .sector-icon{margin:0;flex-shrink:0}
+@media (max-width:620px){.grid-3.sectors{grid-template-columns:1fr 1fr;gap:12px}.sectors .card{flex-direction:column;align-items:flex-start;gap:10px;padding:16px}.sectors .card h3{font-size:1.05rem}}
 .sector-icon{width:40px;height:40px;border-radius:10px;background:var(--sage);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
 .sector-icon svg{width:22px;height:22px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .after-grid{margin-top:32px;font-weight:600;color:var(--navy)}
@@ -305,7 +309,7 @@ footer{border-top:1px solid var(--border);padding:34px 0}
 <!-- SOUND FAMILIAR -->
 <section id="problem">
   <div class="wrap">
-    <span class="eyebrow">Sound familiar? What we see with clients</span>
+    <span class="eyebrow">What we see with our clients</span>
     <h2>You've grown past what you can see.</h2>
     <p class="lede">More crews, sites and suppliers than one person can keep track of. So the problems find you instead.</p>
     <table class="pain-table">
@@ -325,39 +329,32 @@ footer{border-top:1px solid var(--border);padding:34px 0}
 <!-- WHO WE WORK WITH -->
 <section class="bg-off" id="who">
   <div class="wrap">
-    <span class="eyebrow">Who we work with</span>
-    <h2>Built for businesses where the work happens away from the office.</h2>
+    <h2>Who we work with</h2>
     <p class="lede">Usually between £0.5m and £15m turnover, owner-run, and growing faster than the systems behind it.</p>
-    <div class="grid-3">
+    <div class="grid-3 sectors">
       <div class="card">
         <div class="sector-icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div>
         <h3>Facilities management</h3>
-        <p>Reactive jobs closed on site but never billed. Subcontractor insurance and certificates nobody is tracking. Planned maintenance visits that slip without anyone noticing.</p>
       </div>
       <div class="card">
         <div class="sector-icon"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l8-6 8 6v10M10 20v-5h4v5"/></svg></div>
         <h3>Construction</h3>
-        <p>Variations agreed on site that never make it onto an application for payment. Plant left on hire after the job has moved on. Materials late, so crews stand idle.</p>
       </div>
       <div class="card">
         <div class="sector-icon"><svg viewBox="0 0 24 24"><rect x="1" y="6" width="14" height="10" rx="1"/><path d="M15 9h4l3 3v4h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg></div>
         <h3>Haulage and logistics</h3>
-        <p>Waiting time and extra drops that go unbilled. Proof of delivery chased weeks after the run. Vehicle and driver checks that live in one person's diary.</p>
       </div>
       <div class="card">
         <div class="sector-icon"><svg viewBox="0 0 24 24"><path d="M2 20V9l6 4V9l6 4V5h8v15z"/></svg></div>
         <h3>Manufacturing</h3>
-        <p>Supplier deliveries that slip without warning, holding up orders already promised. Overtime and agency costs that creep up month after month. Stock counts that never quite match the system.</p>
       </div>
       <div class="card">
         <div class="sector-icon"><svg viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
         <h3>Print</h3>
-        <p>Reprints, rush charges and extra proofs that never get added to the invoice. Paper and materials ordered late. Jobs scheduled before the artwork is approved.</p>
       </div>
       <div class="card">
         <div class="sector-icon"><svg viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></div>
         <h3>Wholesale and distribution</h3>
-        <p>Short deliveries and damaged stock with no credit chased. Transfers between depots that look like sales. Trade accounts paying later every quarter.</p>
       </div>
     </div>
     <p class="after-grid">If you recognise your business here, or something close to it, we should talk.</p>
