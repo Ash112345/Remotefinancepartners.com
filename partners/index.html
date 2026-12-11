@@ -52,7 +52,7 @@ section{padding:88px 0}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;color:var(--navy);white-space:nowrap}
 .logo span{color:var(--green)}
-.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none;white-space:nowrap}
 .nav-links > li > a,.nav-links > li > button{font-family:inherit;font-size:.95rem;font-weight:500;color:var(--slate);background:none;border:none;cursor:pointer;padding:8px 0}
 .nav-links > li > a:hover,.nav-links > li > button:hover{color:var(--green)}
 .nav-links .active{color:var(--navy);font-weight:600}
@@ -217,7 +217,7 @@ footer{border-top:1px solid var(--border);padding:34px 0}
   .squares-wrap{position:static}
   .portrait{width:160px;height:160px}
 }
-@media (max-width:860px){
+@media (max-width:1080px){
   .menu-toggle{display:block}
   .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:0;padding:12px 24px 24px;max-height:calc(100vh - 72px);overflow-y:auto}
   .site-nav.open .nav-links{display:flex}
@@ -273,6 +273,7 @@ footer{border-top:1px solid var(--border);padding:34px 0}
           </div>
         </div>
       </li>
+      <li><a href="/how-we-work/">How we work</a></li>
       <li><a href="/selling-your-business/">Selling your business</a></li>
       <li><a href="/partners/" class="active">Partners</a></li>
       <li><a href="/resources/">Resources</a></li>
