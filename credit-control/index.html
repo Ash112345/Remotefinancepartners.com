@@ -147,7 +147,8 @@
 
     /* Numbered steps */
     .steps { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 2rem; }
-    @media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+    @media (min-width: 800px) { .steps { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; } }
+    @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
     .steps li { border-top: 2px solid var(--navy); padding-top: 1.25rem; }
     .step-num {
       display: block; font-family: var(--display); font-weight: 700;
@@ -341,6 +342,11 @@
             <span class="step-num" aria-hidden="true">3</span>
             <span class="step-title">Pipeline forecasting</span>
             <p>Know what's coming in next.</p>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">4</span>
+            <span class="step-title">Unbilled work</span>
+            <p>Finished jobs and approved extras matched to invoices, so nothing goes unbilled.</p>
           </li>
         </ol>
         <p class="note">Our process, under your brand.</p>
