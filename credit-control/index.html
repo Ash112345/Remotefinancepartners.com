@@ -247,20 +247,89 @@
       .wordmark { font-size: 1.02rem; }
       .site-header .btn { font-size: .82rem; padding: .5rem .7rem; }
     }
-  </style>
+  /* Main site navigation (shared with home page) */
+#gnav,#gnav *{box-sizing:border-box}
+:where(#gnav) :where(ul,li,h4){margin:0;padding:0}
+:where(#gnav) a{text-decoration:none}
+#gnav .gn-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+#gnav{font-family:'DM Sans',system-ui,sans-serif}
+#gnav h4{font-family:'DM Sans',system-ui,sans-serif}
+#gnav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);border-bottom:1px solid #DDE3EA;backdrop-filter:blur(6px)}
+.gn-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.gn-logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;color:#0B1F3B;white-space:nowrap}
+.gn-logo span{color:#1F6F54}
+.gn-links{display:flex;align-items:center;gap:26px;list-style:none;white-space:nowrap}
+.gn-links > li > a,.gn-links > li > button{font-family:inherit;font-size:.95rem;font-weight:500;color:#303F4A;background:none;border:none;cursor:pointer;padding:8px 0}
+.gn-links > li > a:hover,.gn-links > li > button:hover{color:#1F6F54}
+.gn-links .gn-active{color:#0B1F3B;font-weight:600}
+.gn-links > li > a.gn-cta{background:#1F6F54;color:#FFFFFF;padding:10px 20px;border-radius:999px;font-weight:600}
+.gn-links > li > a.gn-cta:hover{background:#175a43;color:#FFFFFF}
+.gn-drop{position:relative}
+.gn-drop > button::after{content:"";display:inline-block;margin-left:7px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px)}
+.gn-dropdown{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);background:#FFFFFF;border:1px solid #DDE3EA;border-radius:14px;box-shadow:0 18px 40px rgba(11,31,59,.12);padding:26px;display:none;grid-template-columns:repeat(3,minmax(200px,1fr));gap:26px;width:max-content;max-width:760px}
+.gn-drop:hover .gn-dropdown,.gn-drop.open .gn-dropdown{display:grid}
+.gn-drop::before{content:"";position:absolute;top:100%;left:0;right:0;height:16px}
+.gn-group h4{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#1F6F54;margin-bottom:10px;font-weight:700}
+.gn-dropdown{white-space:normal}
+.gn-group a{display:block;color:#303F4A;font-size:.94rem;padding:6px 0}
+.gn-group a:hover{color:#1F6F54}
+.gn-toggle{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;position:relative}
+.gn-toggle span,.gn-toggle span::before,.gn-toggle span::after{position:absolute;left:8px;width:24px;height:2px;background:#0B1F3B;content:"";transition:transform .2s}
+.gn-toggle span{top:19px}
+.gn-toggle span::before{top:-7px;left:0}
+.gn-toggle span::after{top:7px;left:0}
+@media (max-width:1080px){
+  .gn-toggle{display:block}
+  .gn-links{display:none;position:absolute;top:72px;left:0;right:0;background:#FFFFFF;border-bottom:1px solid #DDE3EA;flex-direction:column;align-items:stretch;gap:0;padding:12px 24px 24px;max-height:calc(100vh - 72px);overflow-y:auto}
+  #gnav.open .gn-links{display:flex}
+  .gn-links > li{border-bottom:1px solid #DDE3EA}
+  .gn-links > li:last-child{border-bottom:none;padding-top:16px}
+  .gn-links > li > a,.gn-links > li > button{display:block;width:100%;text-align:left;padding:14px 0}
+  .gn-links > li > a.gn-cta{text-align:center;padding:14px 20px}
+  .gn-drop:hover .gn-dropdown{display:none}
+  .gn-drop.open .gn-dropdown{display:grid}
+  .gn-dropdown{position:static;transform:none;box-shadow:none;border:none;padding:0 0 16px;grid-template-columns:1fr;gap:16px;width:auto}
+  .gn-drop::before{display:none}
+}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="wordmark" href="/">Remote Finance Partners</a>
-      <ul class="site-nav" aria-label="Main">
+  <header id="gnav">
+    <div class="gn-wrap gn-inner">
+      <a href="/" class="gn-logo">Remote Finance <span>Partners</span></a>
+      <button class="gn-toggle" id="gnToggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      <ul class="gn-links">
         <li><a href="/">Home</a></li>
-        <li><a href="/credit-control/" aria-current="page">Credit control</a></li>
+        <li class="gn-drop" id="gnDrop">
+          <button type="button" aria-expanded="false" aria-haspopup="true">Quick wins</button>
+          <div class="gn-dropdown">
+            <div class="gn-group">
+              <h4>Money in</h4>
+              <a href="/credit-control/">Credit control and overdue invoices</a>
+              <a href="/enquiries-to-payment/">Enquiries to payment</a>
+            </div>
+            <div class="gn-group">
+              <h4>Costs down</h4>
+              <a href="/supplier-overpayments/">Supplier overpayments and credits</a>
+              <a href="/plant-hire-charges/">Plant and equipment hire charges</a>
+              <a href="/agency-labour/">Agency labour and timesheets</a>
+            </div>
+            <div class="gn-group">
+              <h4>Problems caught early</h4>
+              <a href="/supplier-follow-up/">Supplier order and delivery follow-up</a>
+              <a href="/job-readiness/">Job readiness checks</a>
+              <a href="/compliance-tracking/">Compliance and renewal tracking</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="/how-we-work/">How we work</a></li>
+        <li><a href="/selling-your-business/">Selling your business</a></li>
+        <li><a href="/partners/">Partners</a></li>
         <li><a href="/resources/">Resources</a></li>
+        <li><a href="https://calendar.app.google/TVanDkYEdQWnCiaS9" class="gn-cta" target="_blank" rel="noopener">Book an intro call</a></li>
       </ul>
-      <a class="btn btn-primary" href="https://calendar.app.google/TVanDkYEdQWnCiaS9">Book an intro call</a>
     </div>
   </header>
 
@@ -457,5 +526,11 @@
       stages.forEach(function (st) { io.observe(st); });
     })();
   </script>
+<script>
+(function(){var n=document.getElementById('gnav'),t=document.getElementById('gnToggle'),d=document.getElementById('gnDrop'),b=d.querySelector('button');
+t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});
+b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();
+</script>
 </body>
 </html>
