@@ -277,6 +277,11 @@
     .ledger[data-focus="cleared"] .row-b .pill .after { display: inline; }
     .ledger[data-focus="cleared"] .row-ok .pill .now { display: inline; }
     @media (max-width: 520px) { .ledger .row { grid-template-columns: minmax(0, 1fr) auto; } .ledger .amt { display: none; } }
+    .sector-grid { display: grid; gap: 1rem; margin-top: 2rem; }
+    @media (min-width: 800px) { .sector-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+    .sector { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 0 8px 8px 0; padding: 1.25rem 1.5rem; }
+    .sector h3 { font-size: 1.35rem; margin-bottom: .35rem; }
+    .sector p { margin: 0; color: var(--muted); font-size: 1rem; }
     .breadcrumb { font-size: .95rem; color: var(--muted); margin-bottom: 1.5rem; }
     .breadcrumb a { color: var(--green); text-decoration: none; font-weight: 600; }
     /* Scroll reveal */
@@ -526,6 +531,7 @@
         <span class="kicker">Who this is for</span>
         <h2 id="who-title">For businesses where one missing certificate can stop work.</h2>
         <p>Facilities management, construction, haulage and manufacturing, where clients and regulators ask for proof.</p>
+
       </div>
     </section>
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Enquiries to payment | Remote Finance Partners</title>
-  <meta name="description" content="Your back office, handled. We answer your calls, chase quotes, follow up invoices and keep your books ready for your accountant.">
+  <meta name="description" content="Your back office, handled. We answer your calls, follow up your quotes, chase your invoices and keep your books tidy.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -277,6 +277,11 @@
     .ledger[data-focus="cleared"] .row-b .pill .after { display: inline; }
     .ledger[data-focus="cleared"] .row-ok .pill .now { display: inline; }
     @media (max-width: 520px) { .ledger .row { grid-template-columns: minmax(0, 1fr) auto; } .ledger .amt { display: none; } }
+    .sector-grid { display: grid; gap: 1rem; margin-top: 2rem; }
+    @media (min-width: 800px) { .sector-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+    .sector { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 0 8px 8px 0; padding: 1.25rem 1.5rem; }
+    .sector h3 { font-size: 1.35rem; margin-bottom: .35rem; }
+    .sector p { margin: 0; color: var(--muted); font-size: 1rem; }
     .breadcrumb { font-size: .95rem; color: var(--muted); margin-bottom: 1.5rem; }
     .breadcrumb a { color: var(--green); text-decoration: none; font-weight: 600; }
     /* Scroll reveal */
@@ -392,11 +397,12 @@
       <div class="wrap">
         <p class="breadcrumb"><a href="/#quick-wins">Quick wins</a> · Money in</p>
         <h1>Your back office, handled.</h1>
-        <p class="lede">We answer your calls, chase your quotes, follow up your invoices and keep your books ready for your accountant. You stay on the job.</p>
+        <p class="lede">We answer your calls, follow up your quotes, chase your invoices and keep your books tidy. You get on with the work.</p>
         <ul class="benefits" aria-label="What you get">
-          <li>Fewer missed calls</li>
+          <li>No missed enquiries</li>
           <li>More quotes won</li>
           <li>Paid sooner</li>
+          <li>Books ready for your accountant</li>
         </ul>
         <p class="byline"><img src="/ash-abraham.jpg" alt="Ash Abraham" width="44" height="44">Ash Abraham, Founder @ Remote Finance Partners</p>
         <div class="actions">
@@ -410,14 +416,14 @@
       <div class="wrap split">
         <div>
           <span class="kicker">What we see with clients</span>
-          <h2 id="problem-title">Busy on the job. Nobody minding the office.</h2>
+          <h2 id="problem-title">Busy running the business. Nobody minding the office.</h2>
           <p>Work keeps coming in. The admin behind it falls behind.</p>
         </div>
         <ul class="ruled">
-          <li class="reveal">Calls go to voicemail while you&#x27;re on site.</li>
-          <li class="reveal">Quotes go out and nobody follows up.</li>
-          <li class="reveal">Invoices go out late, or not at all.</li>
-          <li class="reveal">The books are a scramble when your accountant asks.</li>
+          <li class="reveal">Calls go unanswered while you&#x27;re on site or with a client.</li>
+          <li class="reveal">Quotes go out, and nobody follows up.</li>
+          <li class="reveal">Invoices go out late, and nobody chases them.</li>
+          <li class="reveal">The books are a scramble whenever your accountant asks.</li>
         </ul>
       </div>
     </section>
@@ -430,7 +436,7 @@
           <li class="reveal">
             <span class="step-num" aria-hidden="true">1</span>
             <span class="step-title">Lost work</span>
-            <p>Missed calls and cold quotes go to someone else.</p>
+            <p>Missed calls and cold quotes go to a competitor.</p>
           </li>
           <li class="reveal">
             <span class="step-num" aria-hidden="true">2</span>
@@ -453,26 +459,26 @@
         <ol class="steps">
           <li class="reveal">
             <span class="step-num" aria-hidden="true">1</span>
-            <span class="step-title">Calls answered</span>
-            <p>In your name, with every enquiry logged and passed on.</p>
+            <span class="step-title">Answer calls</span>
+            <p>Answered in your name, with every enquiry logged and passed to the right person.</p>
           </li>
           <li class="reveal">
             <span class="step-num" aria-hidden="true">2</span>
-            <span class="step-title">Quotes chased</span>
-            <p>Followed up until you get a yes or a no.</p>
+            <span class="step-title">Follow up quotes</span>
+            <p>Every quote chased until you get a yes or a no.</p>
           </li>
           <li class="reveal">
             <span class="step-num" aria-hidden="true">3</span>
-            <span class="step-title">Invoices followed up</span>
-            <p>Sent on time and chased until they&#x27;re paid.</p>
+            <span class="step-title">Chase invoices</span>
+            <p>Sent on time and followed up until they&#x27;re paid.</p>
           </li>
           <li class="reveal">
             <span class="step-num" aria-hidden="true">4</span>
-            <span class="step-title">Books kept tidy</span>
-            <p>Up to date and ready for your accountant.</p>
+            <span class="step-title">Keep books tidy</span>
+            <p>Bank, bills and receipts kept up to date and ready for your accountant.</p>
           </li>
         </ol>
-        <p class="note">A weekly update on what&#x27;s been done.</p>
+        <p class="note">A weekly update on what&#x27;s been done, and what needs you.</p>
       </div>
     </section>
 
@@ -524,8 +530,15 @@
     <section class="who" id="who" aria-labelledby="who-title">
       <div class="wrap">
         <span class="kicker">Who this is for</span>
-        <h2 id="who-title">For owners who&#x27;d rather be on the tools than on the phone.</h2>
-        <p>Ideal if you don&#x27;t have an office team, or yours is stretched. We act as your back office, alongside your team or instead of one.</p>
+        <h2 id="who-title">For owner-run businesses where the phone never stops.</h2>
+        <p>Usually £0.5m to £15m turnover, owner-run, and growing faster than the systems behind it.</p>
+        <div class="sector-grid">
+          <div class="sector reveal"><h3>Facilities management</h3><p>Cleaning, security, pest control, fire safety, maintenance and grounds</p></div>
+          <div class="sector reveal"><h3>Trade businesses</h3><p>Electrical, plumbing and heating, and building companies</p></div>
+          <div class="sector reveal"><h3>Wholesale and distribution</h3><p>Building and trade supplies, food and drink, fuel, parts and equipment</p></div>
+          <div class="sector reveal"><h3>Block and property management</h3><p>Block managers, managing agents and lettings</p></div>
+        </div>
+        <p class="note">If you recognise your business here, or something close to it, we should talk.</p>
       </div>
     </section>
 
@@ -544,7 +557,7 @@
       <div class="wrap">
         <span class="kicker">Talk to us</span>
         <h2 id="contact-title">Get your evenings back.</h2>
-        <p>A 30-minute intro call. We&#x27;ll ask how enquiries, quotes and invoices are handled today and tell you where we&#x27;d start. If we're not the right fit, we'll say so.</p>
+        <p>A 30-minute intro call. We&#x27;ll ask how calls, quotes and invoices are handled today and tell you where we&#x27;d start. If we're not the right fit, we'll say so.</p>
         <div class="actions">
           <a class="btn btn-light" href="https://calendar.app.google/TVanDkYEdQWnCiaS9">Book an intro call</a>
           <a class="btn btn-outline-light" href="mailto:Ash@remotefinancepartners.com">Email Ash directly</a>
