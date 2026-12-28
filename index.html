@@ -134,11 +134,22 @@ section[id]{scroll-margin-top:128px}
 .straight{font-weight:600;color:var(--navy)}
 
 /* Picker: "Not sure where to start?" */
-.pk{background:#0B1F3B;color:#fff;padding:clamp(4rem,9vw,6.5rem) 0}
-.pk-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pk{margin:auto;background:#0B1F3B;color:#fff;border:0;border-radius:18px;padding:0;width:min(760px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.pk::backdrop{background:rgba(11,31,59,.6);backdrop-filter:blur(3px)}
+.pk-wrap{position:relative;padding:clamp(1.6rem,4vw,2.6rem)}
+.pk-close{position:absolute;top:12px;right:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer}
+.pk-close:hover{background:rgba(255,255,255,.2)}
+.pk-close:focus-visible{outline:3px solid #8FD3B2;outline-offset:2px}
+.pk h2{padding-right:48px}
+.pk-launch{position:fixed;right:20px;bottom:20px;z-index:90;font-family:'DM Sans',system-ui,sans-serif;font-weight:700;font-size:.98rem;color:#fff;background:#1F6F54;border:0;border-radius:999px;padding:.9rem 1.3rem;box-shadow:0 10px 28px rgba(11,31,59,.3);cursor:pointer;transition:transform .2s,background-color .15s}
+.pk-launch:hover{background:#17553F;transform:translateY(-2px)}
+.pk-launch:focus-visible{outline:3px solid #8FD3B2;outline-offset:3px}
+.pk-launch[hidden]{display:none}
+@media (max-width:600px){.pk{width:100%;max-width:100%;max-height:92%;margin:auto 0 0;border-radius:18px 18px 0 0}.pk-launch{right:12px;bottom:12px;font-size:.9rem;padding:.75rem 1.1rem}}
+@media (prefers-reduced-motion:no-preference){.pk[open]{animation:pkIn .3s ease}}
 .pk h2{font-family:'Playfair Display',Georgia,serif;color:#fff;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;line-height:1.15;margin:0 0 .6rem}
-.pk-intro{color:#C9D3E0;font-size:1.12rem;max-width:56ch;margin:0 0 2.2rem}
-.pk fieldset{border:0;margin:0 0 1.8rem;padding:0;min-width:0}
+.pk-intro{color:#C9D3E0;font-size:1.08rem;max-width:56ch;margin:0 0 1.6rem}
+.pk fieldset{border:0;margin:0 0 1.4rem;padding:0;min-width:0}
 .pk legend{font-weight:700;font-size:1.08rem;margin-bottom:.9rem;padding:0;color:#fff}
 .pk legend span{color:#8FD3B2;margin-right:.4rem}
 .pk-opts{display:flex;flex-wrap:wrap;gap:.6rem}
@@ -148,7 +159,7 @@ section[id]{scroll-margin-top:128px}
 .pk-opts label:hover span{border-color:#8FD3B2}
 .pk-opts input:checked + span{background:#1F6F54;border-color:#1F6F54}
 .pk-opts input:focus-visible + span{outline:3px solid #8FD3B2;outline-offset:2px}
-.pk-result{background:#fff;color:#0B1F3B;border-radius:14px;border-left:6px solid #1F6F54;padding:clamp(1.4rem,3vw,2rem);margin-top:.6rem;max-width:760px}
+.pk-result{background:#fff;color:#0B1F3B;border-radius:14px;border-left:6px solid #1F6F54;padding:clamp(1.2rem,3vw,1.8rem);margin-top:.6rem}
 .pk-result[hidden]{display:none}
 .pk-result .pk-k{display:block;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1F6F54;margin-bottom:.4rem}
 .pk-result h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.5rem,3vw,1.9rem);font-weight:700;line-height:1.2;margin:0 0 .6rem;color:#0B1F3B}
@@ -475,47 +486,6 @@ footer{border-top:1px solid var(--border);padding:34px 0}
 </section>
 
 
-<!-- PICKER: wording lives in _build/picker.py; re-run it to update both pages. -->
-<section class="pk" id="start" aria-labelledby="pk-title">
-  <div class="pk-wrap">
-    <h2 id="pk-title">Not sure where to start?</h2>
-    <p class="pk-intro">Answer two quick questions and we'll point you in the right direction.</p>
-    <form class="pk-form" onsubmit="return false">
-      <fieldset>
-        <legend><span>1.</span>What kind of business do you run?</legend>
-        <div class="pk-opts">
-          <label><input type="radio" name="pk-sector" value="facilities"><span>Facilities management</span></label>
-          <label><input type="radio" name="pk-sector" value="trades"><span>Trades</span></label>
-          <label><input type="radio" name="pk-sector" value="wholesale"><span>Wholesale and distribution</span></label>
-          <label><input type="radio" name="pk-sector" value="property"><span>Block and property management</span></label>
-          <label><input type="radio" name="pk-sector" value="other"><span>Something else</span></label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend><span>2.</span>What's causing you the most grief right now?</legend>
-        <div class="pk-opts">
-          <label><input type="radio" name="pk-challenge" value="paid-late"><span>Customers paying late, or not at all</span></label>
-          <label><input type="radio" name="pk-challenge" value="admin"><span>Calls, quotes and invoices slipping through the cracks</span></label>
-          <label><input type="radio" name="pk-challenge" value="overpaying"><span>Paying suppliers or subcontractors more than we should</span></label>
-          <label><input type="radio" name="pk-challenge" value="jobs"><span>Jobs held up by missing parts, paperwork or deliveries</span></label>
-          <label><input type="radio" name="pk-challenge" value="compliance"><span>Certificates, inspections or insurance running out</span></label>
-          <label><input type="radio" name="pk-challenge" value="not-sure"><span>Not sure, it all feels like firefighting</span></label>
-        </div>
-      </fieldset>
-    </form>
-    <div class="pk-result" aria-live="polite" hidden>
-      <span class="pk-k">Start here</span>
-      <h3></h3>
-      <p class="pk-sector"></p>
-      <p class="pk-line"></p>
-      <div class="pk-actions">
-        <a class="pk-primary" href="#"></a>
-        <a class="pk-ghost" href="https://calendar.app.google/TVanDkYEdQWnCiaS9" target="_blank" rel="noopener">Book an intro call</a>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- /PICKER -->
 
 <!-- QUICK WINS -->
 <section class="bg-off" id="quick-wins">
@@ -711,6 +681,51 @@ footer{border-top:1px solid var(--border);padding:34px 0}
   </div>
 </section>
 
+
+<!-- PICKER: wording lives in _build/picker.py; re-run it to update the page. -->
+<button type="button" class="pk-launch" hidden aria-haspopup="dialog">Not sure where to start?</button>
+<dialog class="pk" id="start" aria-labelledby="pk-title">
+  <div class="pk-wrap">
+    <button type="button" class="pk-close" aria-label="Close">&times;</button>
+    <h2 id="pk-title">Not sure where to start?</h2>
+    <p class="pk-intro">Answer two quick questions and we'll point you in the right direction.</p>
+    <form class="pk-form" onsubmit="return false">
+      <fieldset>
+        <legend><span>1.</span>What kind of business do you run?</legend>
+        <div class="pk-opts">
+          <label><input type="radio" name="pk-sector" value="facilities"><span>Facilities management</span></label>
+          <label><input type="radio" name="pk-sector" value="trades"><span>Trades</span></label>
+          <label><input type="radio" name="pk-sector" value="wholesale"><span>Wholesale and distribution</span></label>
+          <label><input type="radio" name="pk-sector" value="property"><span>Block and property management</span></label>
+          <label><input type="radio" name="pk-sector" value="other"><span>Something else</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span>2.</span>What's causing you the most grief right now?</legend>
+        <div class="pk-opts">
+          <label><input type="radio" name="pk-challenge" value="paid-late"><span>Customers paying late, or not at all</span></label>
+          <label><input type="radio" name="pk-challenge" value="admin"><span>Calls, quotes and invoices slipping through the cracks</span></label>
+          <label><input type="radio" name="pk-challenge" value="overpaying"><span>Paying suppliers or subcontractors more than we should</span></label>
+          <label><input type="radio" name="pk-challenge" value="jobs"><span>Jobs held up by missing parts, paperwork or deliveries</span></label>
+          <label><input type="radio" name="pk-challenge" value="compliance"><span>Certificates, inspections or insurance running out</span></label>
+          <label><input type="radio" name="pk-challenge" value="not-sure"><span>Not sure, it all feels like firefighting</span></label>
+        </div>
+      </fieldset>
+    </form>
+    <div class="pk-result" aria-live="polite" hidden>
+      <span class="pk-k">Start here</span>
+      <h3></h3>
+      <p class="pk-sector"></p>
+      <p class="pk-line"></p>
+      <div class="pk-actions">
+        <a class="pk-primary" href="#"></a>
+        <a class="pk-ghost" href="https://calendar.app.google/TVanDkYEdQWnCiaS9" target="_blank" rel="noopener">Book an intro call</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+<!-- /PICKER -->
+
 </main>
 
 <!-- FOOTER -->
@@ -820,6 +835,37 @@ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)i
     box.hidden = false;
   }
   root.addEventListener('change', update);
+
+  // Pop-up behaviour
+  var launch = document.querySelector('.pk-launch');
+  var KEY = 'rfp-picker-seen';
+  function seen() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function markSeen() { try { localStorage.setItem(KEY, '1'); } catch (e) {} }
+  function open() {
+    if (root.open) return;
+    markSeen();
+    if (root.showModal) root.showModal(); else root.setAttribute('open', '');
+    if (launch) launch.hidden = true;
+  }
+  function close() { if (root.close) root.close(); else root.removeAttribute('open'); }
+  root.addEventListener('close', function () { if (launch) launch.hidden = false; });
+  root.querySelector('.pk-close').addEventListener('click', close);
+  root.addEventListener('click', function (e) { if (e.target === root) close(); }); // click on the backdrop
+  if (launch) launch.addEventListener('click', open);
+  document.querySelectorAll('a[href="#start"]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  });
+  if (location.hash === '#start') open();
+
+  // Show the corner button once the visitor is past the top of the page
+  function onScroll() {
+    if (launch && !root.open) launch.hidden = window.scrollY < window.innerHeight * 0.6;
+    // Open by itself once per visitor, about halfway down the page
+    var depth = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
+    if (!seen() && depth > 0.5) open();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  setTimeout(function () { if (!seen()) open(); }, 30000);
 })();
 </script>
 </body>
