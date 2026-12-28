@@ -137,6 +137,44 @@
     .res-card .more { margin-top: 1rem; font-weight: 700; color: var(--green); }
     .res-card:hover h3 { color: var(--green); }
 
+    /* Resource sections, filter and items */
+    .library > .wrap > .res-section { padding: 0; }
+    .res-section + .res-section, .res-filter + .res-none + .res-section, .res-filter + .res-section { margin-top: clamp(3rem, 6vw, 4.5rem); }
+    .res-section h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: 1.5rem; }
+    .res-section:not(:has(.res-item)) { display: none; }
+    .library:has(.res-item) .empty { display: none; }
+    .library:not(:has(.res-item)) .res-filter { display: none; }
+    .res-section.is-empty, .res-item.is-hidden { display: none; }
+    .res-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin-bottom: 1rem; }
+    .res-filter-label { font-weight: 700; margin-right: .4rem; }
+    .res-filter button {
+      font: inherit; font-size: .95rem; font-weight: 600; color: var(--navy); cursor: pointer;
+      background: var(--paper); border: 2px solid var(--line); border-radius: 999px; padding: .45rem 1rem;
+    }
+    .res-filter button:hover { border-color: var(--green); }
+    .res-filter button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+    .res-none { margin-top: 1.5rem; color: var(--muted); }
+
+    .try-list { display: grid; gap: 1rem; }
+    .try-item { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 0 8px 8px 0; }
+    .try-item summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .try-item summary::-webkit-details-marker { display: none; }
+    .try-item summary::after { content: "+"; font-size: 1.6rem; line-height: 1; color: var(--green); flex: 0 0 auto; }
+    .try-item[open] summary::after { content: "\2212"; }
+    .try-head { display: flex; flex-direction: column; gap: .25rem; }
+    .try-head .kicker { margin: 0; }
+    .try-title { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.2; }
+    .try-time { margin-left: auto; font-size: .9rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .try-body { padding: 0 1.5rem 1.5rem; }
+    .try-steps { margin: 0 0 1rem; padding-left: 1.4rem; }
+    .try-steps li { margin-bottom: .35rem; }
+    .try-tells { background: var(--sage-light); padding: .75rem 1rem; border-radius: 6px; }
+    .try-body .more, .res-card .more { font-weight: 700; color: var(--green); }
+    .try-body .more::after, .res-card .more::after { content: " \2192"; }
+
     /* Contact */
     .contact { background: var(--green); color: #fff; }
     .contact .kicker { color: var(--sage); }
@@ -240,34 +278,93 @@
     <section class="hero">
       <div class="wrap">
         <h1>Resources</h1>
-        <p class="lede">Practical notes on getting paid, seeing your cash and running a business that has outgrown the owner's head.</p>
+        <p class="lede">Practical help for running a growing business. Try something this week, read up on what keeps going wrong, or see how the same problems turn up in places you wouldn't expect.</p>
       </div>
     </section>
 
-    <section class="library" aria-label="Articles">
+    <section class="library" aria-label="Resources">
       <div class="wrap">
 
-        <!-- EMPTY STATE: delete this <div class="empty"> block once the first card below is live. -->
+        <!-- EMPTY STATE: hides itself automatically once any item below is added. -->
         <div class="empty">
           <h2>New pieces are on the way.</h2>
           <p>We're writing practical notes on credit control, cash flow and the processes behind a growing business. They'll be published here over the coming weeks.</p>
           <p>If something specific is on your mind, it's usually quicker to just ask.</p>
         </div>
 
-        <!-- ARTICLE GRID
-             To publish an article:
-               1. Create a folder: /resources/your-article-slug/
-               2. Put an index.html inside it
-               3. Uncomment the grid below and copy a card for each article
-        <div class="res-grid">
-          <a class="res-card" href="/resources/your-article-slug/">
-            <span class="kicker">Credit control</span>
-            <h3>The headline of the article goes here</h3>
-            <p>One or two sentences on what the reader gets out of it.</p>
-            <span class="more">Read the article</span>
-          </a>
+        <!-- FILTER: hidden until there is at least one item.
+             Every item carries data-good-for with one or more of:
+             everyone, facilities, trades, wholesale, property (separated by spaces). -->
+        <div class="res-filter" role="group" aria-labelledby="filter-label">
+          <span class="res-filter-label" id="filter-label">Good for</span>
+          <button type="button" data-filter="everyone" aria-pressed="true">Everyone</button>
+          <button type="button" data-filter="facilities" aria-pressed="false">Facilities management</button>
+          <button type="button" data-filter="trades" aria-pressed="false">Trades</button>
+          <button type="button" data-filter="wholesale" aria-pressed="false">Wholesale and distribution</button>
+          <button type="button" data-filter="property" aria-pressed="false">Block and property management</button>
         </div>
-        -->
+        <p class="res-none" hidden>Nothing for this group yet. Choose Everyone to see it all.</p>
+
+        <!-- TRY THIS WEEK: short items that open and close on the page. -->
+        <section class="res-section" id="try-this-week" aria-labelledby="try-title">
+          <h2 id="try-title">Try this week</h2>
+          <div class="try-list">
+
+            <!-- Copy this block for each new item, then remove the comment markers around your copy.
+            <details class="res-item try-item" data-good-for="everyone">
+              <summary>
+                <span class="try-head">
+                  <span class="kicker">Tag</span>
+                  <span class="try-title">Title of the thing to try</span>
+                </span>
+                <span class="try-time">15 minutes</span>
+              </summary>
+              <div class="try-body">
+                <p>One line on what this is and why it's worth doing.</p>
+                <ol class="try-steps">
+                  <li>First step.</li>
+                  <li>Second step.</li>
+                  <li>Third step.</li>
+                </ol>
+                <p class="try-tells"><strong>What it tells you:</strong> one line on what the result means.</p>
+                <a class="more" href="/resources/related-article-slug/">Link text</a>
+              </div>
+            </details>
+            -->
+
+          </div>
+        </section>
+
+        <!-- ARTICLE SECTIONS: each card links to /resources/[slug]/.
+             To publish an article: create /resources/your-article-slug/index.html,
+             then add a card to Guides, What we've found or Seeing systems in real life. -->
+        <section class="res-section" id="guides" aria-labelledby="guides-title">
+          <h2 id="guides-title">Guides</h2>
+          <div class="res-grid">
+
+            <!-- Copy this card into any of the three article sections, then remove the comment markers around your copy.
+            <a class="res-item res-card" href="/resources/your-article-slug/" data-good-for="everyone">
+              <span class="kicker">Tag</span>
+              <h3>The headline of the article goes here</h3>
+              <p>One line on what the reader gets out of it.</p>
+              <span class="more">Read article</span>
+            </a>
+            -->
+
+          </div>
+        </section>
+
+        <section class="res-section" id="what-weve-found" aria-labelledby="found-title">
+          <h2 id="found-title">What we've found</h2>
+          <div class="res-grid">
+          </div>
+        </section>
+
+        <section class="res-section" id="real-life" aria-labelledby="real-title">
+          <h2 id="real-title">Seeing systems in real life</h2>
+          <div class="res-grid">
+          </div>
+        </section>
 
       </div>
     </section>
@@ -297,6 +394,36 @@
       </div>
     </div>
   </footer>
+<script>
+(function () {
+  // "Good for" filter. Everyone shows all; a group shows its items plus those marked everyone.
+  var buttons = document.querySelectorAll('.res-filter button');
+  var items = document.querySelectorAll('.res-item');
+  var sections = document.querySelectorAll('.res-section');
+  var none = document.querySelector('.res-none');
+  if (!items.length) return;
+  function apply(group) {
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === group ? 'true' : 'false'); });
+    items.forEach(function (el) {
+      var tags = (el.dataset.goodFor || 'everyone').split(/\s+/);
+      var show = group === 'everyone' || tags.indexOf('everyone') > -1 || tags.indexOf(group) > -1;
+      el.classList.toggle('is-hidden', !show);
+      if (!show && el.open) el.open = false;
+    });
+    var any = false;
+    sections.forEach(function (sec) {
+      var visible = sec.querySelectorAll('.res-item:not(.is-hidden)').length > 0;
+      sec.classList.toggle('is-empty', !visible);
+      any = any || visible;
+    });
+    none.hidden = any;
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.filter); }); });
+  // Optional link straight to a group, e.g. /resources/?for=trades
+  var start = new URLSearchParams(location.search).get('for');
+  apply(document.querySelector('.res-filter [data-filter="' + start + '"]') ? start : 'everyone');
+})();
+</script>
 <script>
 (function(){var n=document.getElementById('gnav'),t=document.getElementById('gnToggle'),d=document.getElementById('gnDrop'),b=d.querySelector('button');
 t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});
