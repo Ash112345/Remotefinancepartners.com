@@ -175,6 +175,43 @@
     .try-body .more, .res-card .more { font-weight: 700; color: var(--green); }
     .try-body .more::after, .res-card .more::after { content: " \2192"; }
 
+/* Picker: "Not sure where to start?" */
+.pk{background:#0B1F3B;color:#fff;padding:clamp(4rem,9vw,6.5rem) 0}
+.pk-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pk h2{font-family:'Playfair Display',Georgia,serif;color:#fff;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;line-height:1.15;margin:0 0 .6rem}
+.pk-intro{color:#C9D3E0;font-size:1.12rem;max-width:56ch;margin:0 0 2.2rem}
+.pk fieldset{border:0;margin:0 0 1.8rem;padding:0;min-width:0}
+.pk legend{font-weight:700;font-size:1.08rem;margin-bottom:.9rem;padding:0;color:#fff}
+.pk legend span{color:#8FD3B2;margin-right:.4rem}
+.pk-opts{display:flex;flex-wrap:wrap;gap:.6rem}
+.pk-opts label{position:relative;cursor:pointer}
+.pk-opts input{position:absolute;opacity:0;width:1px;height:1px}
+.pk-opts span{display:inline-block;font-family:'DM Sans',system-ui,sans-serif;font-size:.98rem;font-weight:600;line-height:1.3;color:#fff;border:2px solid rgba(255,255,255,.28);border-radius:999px;padding:.55rem 1.1rem;transition:background-color .15s,border-color .15s}
+.pk-opts label:hover span{border-color:#8FD3B2}
+.pk-opts input:checked + span{background:#1F6F54;border-color:#1F6F54}
+.pk-opts input:focus-visible + span{outline:3px solid #8FD3B2;outline-offset:2px}
+.pk-result{background:#fff;color:#0B1F3B;border-radius:14px;border-left:6px solid #1F6F54;padding:clamp(1.4rem,3vw,2rem);margin-top:.6rem;max-width:760px}
+.pk-result[hidden]{display:none}
+.pk-result .pk-k{display:block;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1F6F54;margin-bottom:.4rem}
+.pk-result h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.5rem,3vw,1.9rem);font-weight:700;line-height:1.2;margin:0 0 .6rem;color:#0B1F3B}
+.pk-result p{margin:0 0 .6rem;max-width:60ch;color:#303F4A}
+.pk-result .pk-sector{font-weight:600;color:#0B1F3B}
+.pk-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
+.pk-actions a{display:inline-block;font-family:'DM Sans',system-ui,sans-serif;font-weight:700;font-size:.98rem;text-decoration:none;padding:.8rem 1.3rem;border-radius:999px;border:2px solid #1F6F54}
+.pk-actions .pk-primary{background:#1F6F54;color:#fff}
+.pk-actions .pk-primary:hover{background:#17553F;border-color:#17553F}
+.pk-actions .pk-ghost{color:#1F6F54;background:transparent}
+.pk-actions .pk-ghost:hover{background:#1F6F54;color:#fff}
+.pk-reads{margin-top:1.3rem;padding-top:1.1rem;border-top:1px solid #DDE3EA}
+.pk-reads[hidden]{display:none}
+.pk-reads h4{margin:0 0 .5rem;font-size:.95rem;font-weight:700}
+.pk-reads ul{margin:0;padding-left:1.1rem}
+.pk-reads li{margin:.25rem 0}
+.pk-reads a{color:#1F6F54;font-weight:600}
+.pk-filter-link{margin-top:.9rem;background:none;border:0;padding:0;font:inherit;font-weight:700;color:#1F6F54;text-decoration:underline;cursor:pointer}
+.pk-filter-link[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.pk-result:not([hidden]){animation:pkIn .35s ease}}
+@keyframes pkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
     /* Contact */
     .contact { background: var(--green); color: #fff; }
     .contact .kicker { color: var(--sage); }
@@ -282,6 +319,54 @@
       </div>
     </section>
 
+
+<!-- PICKER: wording lives in _build/picker.py; re-run it to update both pages. -->
+<section class="pk" id="start" aria-labelledby="pk-title">
+  <div class="pk-wrap">
+    <h2 id="pk-title">Not sure where to start?</h2>
+    <p class="pk-intro">Answer two quick questions and we'll point you in the right direction.</p>
+    <form class="pk-form" onsubmit="return false">
+      <fieldset>
+        <legend><span>1.</span>What kind of business do you run?</legend>
+        <div class="pk-opts">
+          <label><input type="radio" name="pk-sector" value="facilities"><span>Facilities management</span></label>
+          <label><input type="radio" name="pk-sector" value="trades"><span>Trades</span></label>
+          <label><input type="radio" name="pk-sector" value="wholesale"><span>Wholesale and distribution</span></label>
+          <label><input type="radio" name="pk-sector" value="property"><span>Block and property management</span></label>
+          <label><input type="radio" name="pk-sector" value="other"><span>Something else</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span>2.</span>What's causing you the most grief right now?</legend>
+        <div class="pk-opts">
+          <label><input type="radio" name="pk-challenge" value="paid-late"><span>Customers paying late, or not at all</span></label>
+          <label><input type="radio" name="pk-challenge" value="admin"><span>Calls, quotes and invoices slipping through the cracks</span></label>
+          <label><input type="radio" name="pk-challenge" value="overpaying"><span>Paying suppliers or subcontractors more than we should</span></label>
+          <label><input type="radio" name="pk-challenge" value="jobs"><span>Jobs held up by missing parts, paperwork or deliveries</span></label>
+          <label><input type="radio" name="pk-challenge" value="compliance"><span>Certificates, inspections or insurance running out</span></label>
+          <label><input type="radio" name="pk-challenge" value="not-sure"><span>Not sure, it all feels like firefighting</span></label>
+        </div>
+      </fieldset>
+    </form>
+    <div class="pk-result" aria-live="polite" hidden>
+      <span class="pk-k">Start here</span>
+      <h3></h3>
+      <p class="pk-sector"></p>
+      <p class="pk-line"></p>
+      <div class="pk-actions">
+        <a class="pk-primary" href="#"></a>
+        <a class="pk-ghost" href="https://calendar.app.google/TVanDkYEdQWnCiaS9" target="_blank" rel="noopener">Book an intro call</a>
+      </div>
+        <div class="pk-reads" hidden>
+          <h4>Worth reading</h4>
+          <ul></ul>
+        </div>
+        <button type="button" class="pk-filter-link" hidden></button>
+    </div>
+  </div>
+</section>
+<!-- /PICKER -->
+
     <section class="library" aria-label="Resources">
       <div class="wrap">
 
@@ -294,7 +379,9 @@
 
         <!-- FILTER: hidden until there is at least one item.
              Every item carries data-good-for with one or more of:
-             everyone, facilities, trades, wholesale, property (separated by spaces). -->
+             everyone, facilities, trades, wholesale, property (separated by spaces).
+             Add data-challenge so the "Not sure where to start?" picker can suggest it, using one or more of:
+             paid-late, admin, overpaying, jobs, compliance, not-sure (separated by spaces). -->
         <div class="res-filter" role="group" aria-labelledby="filter-label">
           <span class="res-filter-label" id="filter-label">Good for</span>
           <button type="button" data-filter="everyone" aria-pressed="true">Everyone</button>
@@ -311,7 +398,7 @@
           <div class="try-list">
 
             <!-- Copy this block for each new item, then remove the comment markers around your copy.
-            <details class="res-item try-item" data-good-for="everyone">
+            <details class="res-item try-item" data-good-for="everyone" data-challenge="paid-late">
               <summary>
                 <span class="try-head">
                   <span class="kicker">Tag</span>
@@ -343,7 +430,7 @@
           <div class="res-grid">
 
             <!-- Copy this card into any of the three article sections, then remove the comment markers around your copy.
-            <a class="res-item res-card" href="/resources/your-article-slug/" data-good-for="everyone">
+            <a class="res-item res-card" href="/resources/your-article-slug/" data-good-for="everyone" data-challenge="paid-late">
               <span class="kicker">Tag</span>
               <h3>The headline of the article goes here</h3>
               <p>One line on what the reader gets out of it.</p>
@@ -429,6 +516,50 @@
 t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});
 b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
 document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();
+</script>
+<script>
+/* Picker: "Not sure where to start?" */
+(function () {
+  var root = document.getElementById('start'); if (!root) return;
+  var R = {"paid-late": {"title": "Credit control and overdue invoices", "url": "/credit-control/", "line": "We chase invoices in your name and clear what's holding payments up.", "sector": {"facilities": "For facilities firms, this usually means contract clients paying past terms and jobs stuck waiting on a purchase order.", "trades": "For trades, this usually means final invoices left unpaid after the job's finished.", "wholesale": "For wholesalers, this usually means trade accounts stretching their terms a little further every month.", "property": "For block and property managers, this usually means service charge and rent arrears."}}, "admin": {"title": "Enquiries to payment", "url": "/enquiries-to-payment/", "line": "We answer your calls, follow up quotes, chase invoices and keep your books tidy.", "sector": {"facilities": "For facilities firms, this usually means call-outs and quote requests arriving while the team is out on site.", "trades": "For trades, this usually means calls missed on the tools and quotes nobody follows up.", "wholesale": "For wholesalers, this usually means order calls, quote requests and invoices piling up in the office.", "property": "For block and property managers, this usually means resident and landlord calls, contractor quotes and invoices waiting on someone."}}, "overpaying": {"title": "Supplier and subcontractor overpayments", "url": "/supplier-overpayments/", "line": "We check invoices against what was agreed and recover what you've overpaid.", "sector": {"facilities": "For facilities firms, this usually means subcontractor invoices above the agreed rate and supplier credits never claimed.", "trades": "For trades, this usually means merchant invoices paid twice and hire kit still on charge.", "wholesale": "For wholesalers, this usually means supplier price rises nobody agreed and credit notes left unused.", "property": "For block and property managers, this usually means contractor invoices nobody has checked against the agreed price."}}, "jobs": {"title": "Job and delivery checks", "url": "/job-and-delivery-checks/", "line": "We check parts, paperwork and deliveries before a job goes ahead.", "sector": {"facilities": "For facilities firms, this usually means engineers sent out without parts, access or a purchase order.", "trades": "For trades, this usually means materials not on site and crews left waiting.", "wholesale": "For wholesalers, this usually means stock arriving late or short and holding up customer orders.", "property": "For block and property managers, this usually means contractor visits that can't go ahead for lack of access or approval."}}, "compliance": {"title": "Compliance and renewal tracking", "url": "/compliance-tracking/", "line": "We track every renewal and chase it before it runs out.", "sector": {"facilities": "For facilities firms, this usually means certificates and subcontractor insurance going out of date.", "trades": "For trades, this usually means registrations, van MOTs and insurance renewals slipping.", "wholesale": "For wholesalers, this usually means vehicle checks, licences and equipment inspections running late.", "property": "For block and property managers, this usually means fire risk assessments and gas and electrical safety checks falling due."}}, "not-sure": {"title": "Start with a conversation", "url": "/how-we-work/", "link_text": "See how we work", "line": "Most owners we speak to can't name just one problem. A 30-minute call is the quickest way to find where to start.", "sector": {}}}, NAMES = {"facilities": "Facilities management", "trades": "Trades", "wholesale": "Wholesale and distribution", "property": "Block and property management", "other": "Something else"};
+  var box = root.querySelector('.pk-result');
+  function val(n) { var c = root.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : null; }
+  function update() {
+    var s = val('pk-sector'), c = val('pk-challenge');
+    if (!s || !c) { box.hidden = true; return; }
+    var r = R[c];
+    box.querySelector('h3').textContent = r.title;
+    var sl = box.querySelector('.pk-sector'); sl.textContent = r.sector[s] || ''; sl.hidden = !r.sector[s];
+    box.querySelector('.pk-line').textContent = r.line;
+    var a = box.querySelector('.pk-primary'); a.href = r.url; a.textContent = r.link_text || ('See ' + r.title.charAt(0).toLowerCase() + r.title.slice(1));
+    // Resources page only: matching articles, tagged with data-good-for and data-challenge
+    var reads = box.querySelector('.pk-reads');
+    if (reads) {
+      var ul = reads.querySelector('ul'); ul.innerHTML = '';
+      var n = 0;
+      document.querySelectorAll('.res-item').forEach(function (el) {
+        if (n >= 3) return;
+        var g = (el.dataset.goodFor || 'everyone').split(/\s+/), ch = (el.dataset.challenge || '').split(/\s+/);
+        if (ch.indexOf(c) < 0) return;
+        if (!(g.indexOf('everyone') > -1 || g.indexOf(s) > -1)) return;
+        var t = el.querySelector('h3, .try-title'); if (!t) return;
+        var li = document.createElement('li'), link = document.createElement('a');
+        link.textContent = t.textContent.trim();
+        link.href = el.tagName === 'A' ? el.getAttribute('href') : '#' + (el.id || 'try-this-week');
+        if (el.tagName !== 'A') link.addEventListener('click', function () { el.open = true; });
+        li.appendChild(link); ul.appendChild(li); n++;
+      });
+      reads.hidden = n === 0;
+      var fl = box.querySelector('.pk-filter-link'), fb = document.querySelector('.res-filter [data-filter="' + s + '"]');
+      if (fl && fb && document.querySelector('.res-item')) {
+        fl.hidden = false; fl.textContent = 'See everything for ' + NAMES[s].toLowerCase();
+        fl.onclick = function () { fb.click(); document.getElementById('try-this-week').closest('.library').scrollIntoView({ behavior: 'smooth' }); };
+      } else if (fl) { fl.hidden = true; }
+    }
+    box.hidden = false;
+  }
+  root.addEventListener('change', update);
+})();
 </script>
 </body>
 </html>
