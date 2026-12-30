@@ -682,6 +682,7 @@ footer{border-top:1px solid var(--border);padding:34px 0}
 </section>
 
 
+
 <!-- PICKER: wording lives in _build/picker.py; re-run it to update the page. -->
 <button type="button" class="pk-launch" hidden aria-haspopup="dialog">Not sure where to start?</button>
 <dialog class="pk" id="start" aria-labelledby="pk-title">
@@ -721,6 +722,10 @@ footer{border-top:1px solid var(--border);padding:34px 0}
         <a class="pk-primary" href="#"></a>
         <a class="pk-ghost" href="https://calendar.app.google/TVanDkYEdQWnCiaS9" target="_blank" rel="noopener">Book an intro call</a>
       </div>
+        <div class="pk-reads" hidden>
+          <h4>Worth reading</h4>
+          <ul></ul>
+        </div>
     </div>
   </div>
 </dialog>
@@ -797,7 +802,7 @@ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)i
 /* Picker: "Not sure where to start?" */
 (function () {
   var root = document.getElementById('start'); if (!root) return;
-  var R = {"paid-late": {"title": "Credit control and overdue invoices", "url": "/credit-control/", "line": "We chase invoices in your name and clear what's holding payments up.", "sector": {"facilities": "For facilities firms, this usually means contract clients paying past terms and jobs stuck waiting on a purchase order.", "trades": "For trades, this usually means final invoices left unpaid after the job's finished.", "wholesale": "For wholesalers, this usually means trade accounts stretching their terms a little further every month.", "property": "For block and property managers, this usually means service charge and rent arrears."}}, "admin": {"title": "Enquiries to payment", "url": "/enquiries-to-payment/", "line": "We answer your calls, follow up quotes, chase invoices and keep your books tidy.", "sector": {"facilities": "For facilities firms, this usually means call-outs and quote requests arriving while the team is out on site.", "trades": "For trades, this usually means calls missed on the tools and quotes nobody follows up.", "wholesale": "For wholesalers, this usually means order calls, quote requests and invoices piling up in the office.", "property": "For block and property managers, this usually means resident and landlord calls, contractor quotes and invoices waiting on someone."}}, "overpaying": {"title": "Supplier and subcontractor overpayments", "url": "/supplier-overpayments/", "line": "We check invoices against what was agreed and recover what you've overpaid.", "sector": {"facilities": "For facilities firms, this usually means subcontractor invoices above the agreed rate and supplier credits never claimed.", "trades": "For trades, this usually means merchant invoices paid twice and hire kit still on charge.", "wholesale": "For wholesalers, this usually means supplier price rises nobody agreed and credit notes left unused.", "property": "For block and property managers, this usually means contractor invoices nobody has checked against the agreed price."}}, "jobs": {"title": "Job and delivery checks", "url": "/job-and-delivery-checks/", "line": "We check parts, paperwork and deliveries before a job goes ahead.", "sector": {"facilities": "For facilities firms, this usually means engineers sent out without parts, access or a purchase order.", "trades": "For trades, this usually means materials not on site and crews left waiting.", "wholesale": "For wholesalers, this usually means stock arriving late or short and holding up customer orders.", "property": "For block and property managers, this usually means contractor visits that can't go ahead for lack of access or approval."}}, "compliance": {"title": "Compliance and renewal tracking", "url": "/compliance-tracking/", "line": "We track every renewal and chase it before it runs out.", "sector": {"facilities": "For facilities firms, this usually means certificates and subcontractor insurance going out of date.", "trades": "For trades, this usually means registrations, van MOTs and insurance renewals slipping.", "wholesale": "For wholesalers, this usually means vehicle checks, licences and equipment inspections running late.", "property": "For block and property managers, this usually means fire risk assessments and gas and electrical safety checks falling due."}}, "not-sure": {"title": "Start with a conversation", "url": "/how-we-work/", "link_text": "See how we work", "line": "Most owners we speak to can't name just one problem. A 30-minute call is the quickest way to find where to start.", "sector": {}}}, NAMES = {"facilities": "Facilities management", "trades": "Trades", "wholesale": "Wholesale and distribution", "property": "Block and property management", "other": "Something else"};
+  var R = {"paid-late": {"title": "Credit control and overdue invoices", "url": "/credit-control/", "line": "We chase invoices in your name and clear what's holding payments up.", "sector": {"facilities": "For facilities firms, this usually means contract clients paying past terms and jobs stuck waiting on a purchase order.", "trades": "For trades, this usually means final invoices left unpaid after the job's finished.", "wholesale": "For wholesalers, this usually means trade accounts stretching their terms a little further every month.", "property": "For block and property managers, this usually means service charge and rent arrears."}}, "admin": {"title": "Enquiries to payment", "url": "/enquiries-to-payment/", "line": "We answer your calls, follow up quotes, chase invoices and keep your books tidy.", "sector": {"facilities": "For facilities firms, this usually means call-outs and quote requests arriving while the team is out on site.", "trades": "For trades, this usually means calls missed on the tools and quotes nobody follows up.", "wholesale": "For wholesalers, this usually means order calls, quote requests and invoices piling up in the office.", "property": "For block and property managers, this usually means resident and landlord calls, contractor quotes and invoices waiting on someone."}}, "overpaying": {"title": "Supplier and subcontractor overpayments", "url": "/supplier-overpayments/", "line": "We check invoices against what was agreed and recover what you've overpaid.", "sector": {"facilities": "For facilities firms, this usually means subcontractor invoices above the agreed rate and supplier credits never claimed.", "trades": "For trades, this usually means merchant invoices paid twice and hire kit still on charge.", "wholesale": "For wholesalers, this usually means supplier price rises nobody agreed and credit notes left unused.", "property": "For block and property managers, this usually means contractor invoices nobody has checked against the agreed price."}}, "jobs": {"title": "Job and delivery checks", "url": "/job-and-delivery-checks/", "line": "We check parts, paperwork and deliveries before a job goes ahead.", "sector": {"facilities": "For facilities firms, this usually means engineers sent out without parts, access or a purchase order.", "trades": "For trades, this usually means materials not on site and crews left waiting.", "wholesale": "For wholesalers, this usually means stock arriving late or short and holding up customer orders.", "property": "For block and property managers, this usually means contractor visits that can't go ahead for lack of access or approval."}}, "compliance": {"title": "Compliance and renewal tracking", "url": "/compliance-tracking/", "line": "We track every renewal and chase it before it runs out.", "sector": {"facilities": "For facilities firms, this usually means certificates and subcontractor insurance going out of date.", "trades": "For trades, this usually means registrations, van MOTs and insurance renewals slipping.", "wholesale": "For wholesalers, this usually means vehicle checks, licences and equipment inspections running late.", "property": "For block and property managers, this usually means fire risk assessments and gas and electrical safety checks falling due."}}, "not-sure": {"title": "Find out why it keeps happening", "url": "/resources/{for}#why", "link_text": "Answer four quick questions", "line": "Most owners we speak to can't name just one problem. Four quick questions about the last thing that went wrong will show you where to start.", "sector": {}}}, NAMES = {"facilities": "Facilities management", "trades": "Trades", "wholesale": "Wholesale and distribution", "property": "Block and property management", "other": "Something else"}, READS = {"paid-late": [{"t": "Is that invoice late, or is it stuck?", "u": "/resources/late-or-stuck/", "g": ["everyone"]}, {"t": "If it wasn't written down on the day, it's hard to bill", "u": "/resources/written-down-on-the-day/", "g": ["facilities", "trades"]}], "admin": [{"t": "Where work gets lost between the first call and getting paid", "u": "/resources/call-to-cash/", "g": ["everyone"]}, {"t": "If it wasn't written down on the day, it's hard to bill", "u": "/resources/written-down-on-the-day/", "g": ["facilities", "trades"]}], "overpaying": [{"t": "Are you paying more than you agreed?", "u": "/resources/paying-more-than-you-agreed/", "g": ["everyone"]}], "jobs": [{"t": "The crew turned up. The job couldn't start.", "u": "/resources/job-not-ready/", "g": ["everyone"]}], "compliance": [{"t": "Don't let your customer be the one who spots it's run out", "u": "/resources/renewals/", "g": ["everyone"]}], "not-sure": [{"t": "The part of your job with no deadline", "u": "/resources/no-deadline/", "g": ["everyone"]}, {"t": "Your busiest customer might not be your best one", "u": "/resources/busiest-customer/", "g": ["everyone"]}, {"t": "\"I'll just do it myself\"", "u": "/resources/do-it-myself/", "g": ["everyone"]}]};
   var box = root.querySelector('.pk-result');
   function val(n) { var c = root.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : null; }
   function update() {
@@ -807,30 +812,17 @@ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)i
     box.querySelector('h3').textContent = r.title;
     var sl = box.querySelector('.pk-sector'); sl.textContent = r.sector[s] || ''; sl.hidden = !r.sector[s];
     box.querySelector('.pk-line').textContent = r.line;
-    var a = box.querySelector('.pk-primary'); a.href = r.url; a.textContent = r.link_text || ('See ' + r.title.charAt(0).toLowerCase() + r.title.slice(1));
-    // Resources page only: matching articles, tagged with data-good-for and data-challenge
+    var a = box.querySelector('.pk-primary'); a.href = r.url.replace('{for}', s && s !== 'other' ? '?for=' + s : ''); a.textContent = r.link_text || ('See ' + r.title.charAt(0).toLowerCase() + r.title.slice(1));
+    // Worth reading: articles from _build/reads.json that match this challenge and sector
     var reads = box.querySelector('.pk-reads');
     if (reads) {
       var ul = reads.querySelector('ul'); ul.innerHTML = '';
-      var n = 0;
-      document.querySelectorAll('.res-item').forEach(function (el) {
-        if (n >= 3) return;
-        var g = (el.dataset.goodFor || 'everyone').split(/\s+/), ch = (el.dataset.challenge || '').split(/\s+/);
-        if (ch.indexOf(c) < 0) return;
-        if (!(g.indexOf('everyone') > -1 || g.indexOf(s) > -1)) return;
-        var t = el.querySelector('h3, .try-title'); if (!t) return;
+      var list = (READS[c] || []).filter(function (x) { return x.g.indexOf('everyone') > -1 || x.g.indexOf(s) > -1; }).slice(0, 3);
+      list.forEach(function (x) {
         var li = document.createElement('li'), link = document.createElement('a');
-        link.textContent = t.textContent.trim();
-        link.href = el.tagName === 'A' ? el.getAttribute('href') : '#' + (el.id || 'try-this-week');
-        if (el.tagName !== 'A') link.addEventListener('click', function () { el.open = true; });
-        li.appendChild(link); ul.appendChild(li); n++;
+        link.href = x.u; link.textContent = x.t; li.appendChild(link); ul.appendChild(li);
       });
-      reads.hidden = n === 0;
-      var fl = box.querySelector('.pk-filter-link'), fb = document.querySelector('.res-filter [data-filter="' + s + '"]');
-      if (fl && fb && document.querySelector('.res-item')) {
-        fl.hidden = false; fl.textContent = 'See everything for ' + NAMES[s].toLowerCase();
-        fl.onclick = function () { fb.click(); document.getElementById('try-this-week').closest('.library').scrollIntoView({ behavior: 'smooth' }); };
-      } else if (fl) { fl.hidden = true; }
+      reads.hidden = list.length === 0;
     }
     box.hidden = false;
   }
@@ -865,7 +857,6 @@ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)i
     if (!seen() && depth > 0.5) open();
   }
   window.addEventListener('scroll', onScroll, { passive: true });
-  setTimeout(function () { if (!seen()) open(); }, 30000);
 })();
 </script>
 </body>
