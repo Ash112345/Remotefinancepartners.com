@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resources | Remote Finance Partners</title>
-  <meta name="description" content="Practical notes on getting paid, seeing your cash and running a growing business.">
+  <meta name="description" content="Practical help for running a growing business: things to try this week, guides, what we've found, and the same problems turning up in places you wouldn't expect.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -145,6 +145,7 @@
     .library:has(.res-item) .empty { display: none; }
     .library:not(:has(.res-item)) .res-filter { display: none; }
     .res-section.is-empty, .res-item.is-hidden { display: none; }
+    .res-intro { color: var(--muted); font-size: 1.1rem; max-width: 60ch; margin: -.6rem 0 1.6rem; }
     .res-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin-bottom: 1rem; }
     .res-filter-label { font-weight: 700; margin-right: .4rem; }
     .res-filter button {
@@ -174,6 +175,45 @@
     .try-tells { background: var(--sage-light); padding: .75rem 1rem; border-radius: 6px; }
     .try-body .more, .res-card .more { font-weight: 700; color: var(--green); }
     .try-body .more::after, .res-card .more::after { content: " \2192"; }
+
+
+    /* "Why does this keep happening?" picker */
+    .why { background: var(--navy); color: #fff; padding: clamp(3rem, 7vw, 4.5rem) 0; scroll-margin-top: 90px; }
+    .why h2 { color: #fff; font-size: clamp(1.9rem, 4vw, 2.8rem); max-width: none; margin-bottom: .6rem; }
+    .why-intro { color: #C9D3E0; font-size: 1.12rem; max-width: 56ch; margin: 0 0 2rem; }
+    .why fieldset { border: 0; margin: 0 0 1.5rem; padding: 0; min-width: 0; }
+    .why legend { font-weight: 700; font-size: 1.08rem; margin-bottom: .8rem; padding: 0; color: #fff; }
+    .why legend span { color: #8FD3B2; margin-right: .4rem; }
+    .why-opts { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .why-opts label { position: relative; cursor: pointer; }
+    .why-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .why-opts span { display: inline-block; font-size: .98rem; font-weight: 600; line-height: 1.3; color: #fff;
+      border: 2px solid rgba(255,255,255,.28); border-radius: 999px; padding: .55rem 1.1rem; transition: background-color .15s, border-color .15s; }
+    .why-opts label:hover span { border-color: #8FD3B2; }
+    .why-opts input:checked + span { background: var(--green); border-color: var(--green); }
+    .why-opts input:focus-visible + span { outline: 3px solid #8FD3B2; outline-offset: 2px; }
+    .why-progress { color: #C9D3E0; font-size: .95rem; margin: .4rem 0 0; }
+    .why-result { background: #fff; color: var(--navy); border-radius: 14px; border-left: 6px solid var(--green);
+      padding: clamp(1.3rem, 3vw, 2rem); margin-top: 1rem; max-width: 760px; }
+    .why-result[hidden], .why-also[hidden], .why-progress[hidden] { display: none; }
+    .why-k { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: .4rem; }
+    .why-result h3 { font-size: clamp(1.5rem, 3vw, 1.9rem); line-height: 1.2; margin: 0 0 .6rem; }
+    .why-result p { margin: 0 0 .8rem; color: #303F4A; max-width: 60ch; }
+    .why-links { list-style: none; margin: 0 0 1rem; padding: 0; }
+    .why-links li { margin: .35rem 0; }
+    .why-links a { font-weight: 700; color: var(--green); }
+    .why-links a::after { content: " \2192"; }
+    .why-also { border-top: 1px solid #DDE3EA; padding-top: 1rem; margin-top: .4rem; }
+    .why-also h4 { margin: 0 0 .5rem; font-size: .95rem; }
+    .why-also > ul { margin: 0; padding: 0; list-style: none; }
+    .why-also > ul > li { margin: 0 0 .8rem; }
+    .why-also strong { display: block; }
+    .why-also .why-links { margin: .2rem 0 0; }
+    .why-call { display: inline-block; margin-top: .6rem; font-weight: 700; color: #fff; background: var(--green); text-decoration: none;
+      padding: .75rem 1.25rem; border-radius: 999px; }
+    .why-call:hover { background: var(--green-dark); }
+    @media (prefers-reduced-motion: no-preference) { .why-result:not([hidden]) { animation: whyIn .35s ease; } }
+    @keyframes whyIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
     /* Contact */
     .contact { background: var(--green); color: #fff; }
@@ -282,10 +322,67 @@
       </div>
     </section>
 
+    <!-- WHY PICKER: wording lives in _build/resources.py; re-run it to update. -->
+    <section class="why" id="why" aria-labelledby="why-title">
+      <div class="wrap">
+        <h2 id="why-title">Why does this keep happening?</h2>
+        <p class="why-intro">Think of the last thing that went wrong. Four quick questions about it.</p>
+        <form class="why-form" onsubmit="return false">
+        <fieldset>
+          <legend><span>1.</span>Whose job was it to stop it happening?</legend>
+          <div class="why-opts">
+            <label><input type="radio" name="why-owner" value="one"><span>One person, and they knew</span></label>
+            <label><input type="radio" name="why-owner" value="mine"><span>Mine</span></label>
+            <label><input type="radio" name="why-owner" value="unsure"><span>Not sure</span></label>
+            <label><input type="radio" name="why-owner" value="everyone"><span>Everyone thought someone else had it</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>2.</span>If the person who usually sorts it was off for two weeks?</legend>
+          <div class="why-opts">
+            <label><input type="radio" name="why-cover" value="step-in"><span>Someone would step in</span></label>
+            <label><input type="radio" name="why-cover" value="wait"><span>It would wait</span></label>
+            <label><input type="radio" name="why-cover" value="me"><span>It would come to me</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>3.</span>How did you find out?</legend>
+          <div class="why-opts">
+            <label><input type="radio" name="why-found" value="check"><span>We caught it in a check</span></label>
+            <label><input type="radio" name="why-found" value="late"><span>Someone told me, but late</span></label>
+            <label><input type="radio" name="why-found" value="outside"><span>A customer or supplier told me</span></label>
+            <label><input type="radio" name="why-found" value="chance"><span>I spotted it by chance</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>4.</span>Where do the details live?</legend>
+          <div class="why-opts">
+            <label><input type="radio" name="why-details" value="one"><span>One system</span></label>
+            <label><input type="radio" name="why-details" value="few"><span>A few different places</span></label>
+            <label><input type="radio" name="why-details" value="head"><span>Someone&#x27;s head or phone</span></label>
+          </div>
+        </fieldset>
+        </form>
+        <p class="why-progress" hidden></p>
+        <div class="why-result" aria-live="polite" hidden>
+          <span class="why-k">Start here</span>
+          <h3></h3>
+          <p class="why-line"></p>
+          <ul class="why-links"></ul>
+          <div class="why-also" hidden>
+            <h4>Also worth a look</h4>
+            <ul></ul>
+          </div>
+          <a class="why-call" href="https://calendar.app.google/TVanDkYEdQWnCiaS9" target="_blank" rel="noopener">Talk it through on a call</a>
+        </div>
+      </div>
+    </section>
+    <!-- /WHY PICKER -->
+
     <section class="library" aria-label="Resources">
       <div class="wrap">
 
-        <!-- EMPTY STATE: hides itself automatically once any item below is added. -->
+        <!-- EMPTY STATE: hides itself automatically while there are items below. -->
         <div class="empty">
           <h2>New pieces are on the way.</h2>
           <p>We're writing practical notes on credit control, cash flow and the processes behind a growing business. They'll be published here over the coming weeks.</p>
@@ -294,7 +391,8 @@
 
         <!-- FILTER: hidden until there is at least one item.
              Every item carries data-good-for with one or more of:
-             everyone, facilities, trades, wholesale, property (separated by spaces). -->
+             everyone, facilities, trades, wholesale, property (separated by spaces).
+             Items are built from _build/resources-content.md by _build/resources.py. -->
         <div class="res-filter" role="group" aria-labelledby="filter-label">
           <span class="res-filter-label" id="filter-label">Good for</span>
           <button type="button" data-filter="everyone" aria-pressed="true">Everyone</button>
@@ -308,10 +406,129 @@
         <!-- TRY THIS WEEK: short items that open and close on the page. -->
         <section class="res-section" id="try-this-week" aria-labelledby="try-title">
           <h2 id="try-title">Try this week</h2>
+          <p class="res-intro">Six small jobs. Each takes under an hour and shows you something useful about your business.</p>
           <div class="try-list">
 
+            <details class="res-item try-item" id="follow-your-oldest-unpaid-invoice-back" data-good-for="everyone">
+              <summary>
+                <span class="try-head">
+                  <span class="kicker">Money In</span>
+                  <span class="try-title">Follow your oldest unpaid invoice back</span>
+                </span>
+                <span class="try-time">30 minutes</span>
+              </summary>
+              <div class="try-body">
+                <p>Find out why it&#x27;s really late, not just how late it is.</p>
+                <ol class="try-steps">
+                  <li>Find your oldest unpaid invoice.</li>
+                  <li>Ring the customer and ask what&#x27;s holding it up. Keep it friendly.</li>
+                  <li>Whatever they say, ask why that happened. If there&#x27;s no PO number, why wasn&#x27;t one asked for?</li>
+                  <li>Keep going until you reach a job that nobody owns, or a step that got missed.</li>
+                </ol>
+                <p class="try-tells"><strong>What it tells you:</strong> a late invoice often started going wrong before the work did. Give that one missing step to someone, and the next invoices have a better chance of going out right.</p>
+                <a class="more" href="/credit-control/">Credit control and overdue invoices</a>
+              </div>
+            </details>
+            <details class="res-item try-item" id="check-your-last-ten-finished-jobs-were-billed" data-good-for="facilities trades property">
+              <summary>
+                <span class="try-head">
+                  <span class="kicker">Money In</span>
+                  <span class="try-title">Check your last ten finished jobs were billed</span>
+                </span>
+                <span class="try-time">30 minutes</span>
+              </summary>
+              <div class="try-body">
+                <p>Ten jobs, two questions, and you&#x27;ll know if work is slipping through.</p>
+                <ol class="try-steps">
+                  <li>Write down the last ten jobs your team finished.</li>
+                  <li>Next to each, put the date it was finished and the date it was invoiced.</li>
+                  <li>Look for extras the customer asked for on the day. Were they billed too?</li>
+                </ol>
+                <p class="try-tells"><strong>What it tells you:</strong> a blank is work you may have done for free. A long gap between the two dates means the news that a job is finished takes too long to reach the person who invoices.</p>
+                <a class="more" href="/enquiries-to-payment/">Enquiries to payment</a>
+              </div>
+            </details>
+            <details class="res-item try-item" id="check-five-supplier-bills-against-what-you-ordered" data-good-for="everyone">
+              <summary>
+                <span class="try-head">
+                  <span class="kicker">Costs Down</span>
+                  <span class="try-title">Check five supplier bills against what you ordered</span>
+                </span>
+                <span class="try-time">45 minutes</span>
+              </summary>
+              <div class="try-body">
+                <p>Pick five bills you&#x27;ve already paid and see if they match.</p>
+                <ol class="try-steps">
+                  <li>Pick five supplier or subcontractor bills from last month.</li>
+                  <li>Find what was ordered, and the price you agreed.</li>
+                  <li>Find proof that it turned up, or that the work was done.</li>
+                  <li>See if all three match.</li>
+                </ol>
+                <p class="try-tells"><strong>What it tells you:</strong> if they match, good. If you can&#x27;t find what was agreed, that matters just as much, because it means nobody could have checked it before it was paid.</p>
+                <a class="more" href="/supplier-overpayments/">Supplier and subcontractor overpayments</a>
+              </div>
+            </details>
+            <details class="res-item try-item" id="put-every-renewal-date-in-one-place" data-good-for="everyone">
+              <summary>
+                <span class="try-head">
+                  <span class="kicker">Problems Caught Early</span>
+                  <span class="try-title">Put every renewal date in one place</span>
+                </span>
+                <span class="try-time">45 minutes</span>
+              </summary>
+              <div class="try-body">
+                <p>Insurance, certificates, vehicles, contracts. One list, one name on each.</p>
+                <ol class="try-steps">
+                  <li>List everything in your business that runs out: insurance, certificates, vehicle checks, contracts.</li>
+                  <li>Put the date next to each.</li>
+                  <li>Put one name next to each. That&#x27;s who makes sure it&#x27;s renewed.</li>
+                  <li>Set a reminder early enough to do something about it.</li>
+                </ol>
+                <p class="try-tells"><strong>What it tells you:</strong> the ones without a name are the ones you&#x27;d find out about when a customer asks.</p>
+                <a class="more" href="/compliance-tracking/">Compliance and renewal tracking</a>
+              </div>
+            </details>
+            <details class="res-item try-item" id="put-a-name-next-to-your-ten-weekly-jobs" data-good-for="everyone">
+              <summary>
+                <span class="try-head">
+                  <span class="kicker">People</span>
+                  <span class="try-title">Put a name next to your ten weekly jobs</span>
+                </span>
+                <span class="try-time">20 minutes</span>
+              </summary>
+              <div class="try-body">
+                <p>Ten jobs, one owner and one backup each. The gaps are your problem list.</p>
+                <ol class="try-steps">
+                  <li>List the ten jobs that have to happen every week.</li>
+                  <li>Put one owner next to each.</li>
+                  <li>Put one backup next to each, for when the owner is off.</li>
+                </ol>
+                <p class="try-tells"><strong>What it tells you:</strong> anywhere you&#x27;ve written &quot;everyone&quot;, left a blank or put your own name twice needs sorting first.</p>
+                <a class="more" href="/resources/who-owns-it/">Who owns it?</a>
+              </div>
+            </details>
+            <details class="res-item try-item" id="ask-your-team-what-they-type-in-twice" data-good-for="everyone">
+              <summary>
+                <span class="try-head">
+                  <span class="kicker">Platform</span>
+                  <span class="try-title">Ask your team what they type in twice</span>
+                </span>
+                <span class="try-time">20 minutes</span>
+              </summary>
+              <div class="try-body">
+                <p>One question that shows you where your software isn&#x27;t joined up.</p>
+                <ol class="try-steps">
+                  <li>Ask everyone in the office: &quot;What do you type in more than once?&quot;</li>
+                  <li>Write down every answer, with a rough guess at how long it takes each week.</li>
+                  <li>Circle the ones that have caused a mistake.</li>
+                </ol>
+                <p class="try-tells"><strong>What it tells you:</strong> the circled ones that take the longest are the first things to connect. If something takes 20 minutes a week and rarely goes wrong, leave it.</p>
+                <a class="more" href="/resources/making-software-work/">Making your software work for you</a>
+              </div>
+            </details>
+
             <!-- Copy this block for each new item, then remove the comment markers around your copy.
-            <details class="res-item try-item" data-good-for="everyone">
+            <details class="res-item try-item" id="short-name" data-good-for="everyone">
               <summary>
                 <span class="try-head">
                   <span class="kicker">Tag</span>
@@ -324,7 +541,6 @@
                 <ol class="try-steps">
                   <li>First step.</li>
                   <li>Second step.</li>
-                  <li>Third step.</li>
                 </ol>
                 <p class="try-tells"><strong>What it tells you:</strong> one line on what the result means.</p>
                 <a class="more" href="/resources/related-article-slug/">Link text</a>
@@ -335,12 +551,94 @@
           </div>
         </section>
 
-        <!-- ARTICLE SECTIONS: each card links to /resources/[slug]/.
-             To publish an article: create /resources/your-article-slug/index.html,
-             then add a card to Guides, What we've found or Seeing systems in real life. -->
+        <!-- ARTICLE SECTIONS: each card links to /resources/[slug]/. -->
         <section class="res-section" id="guides" aria-labelledby="guides-title">
           <h2 id="guides-title">Guides</h2>
           <div class="res-grid">
+            <a class="res-item res-card" href="/resources/nine-numbers/" data-good-for="everyone">
+              <span class="kicker">Process</span>
+              <h3>The nine numbers every owner should be able to see</h3>
+              <p>Three groups, three numbers in each, and how often to check them.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/who-owns-it/" data-good-for="everyone">
+              <span class="kicker">People</span>
+              <h3>Who owns it?</h3>
+              <p>Why work falls between people as you grow, and how to give every job an owner.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/making-software-work/" data-good-for="everyone">
+              <span class="kicker">Platform</span>
+              <h3>Making your software work for you</h3>
+              <p>What to try before you buy another system, starting with the cheapest fix.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/build-for-a-bad-week/" data-good-for="everyone">
+              <span class="kicker">Process</span>
+              <h3>Build it for a bad week</h3>
+              <p>Things won&#x27;t settle down. Here&#x27;s how to set up a way of working that copes when they don&#x27;t.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/clean-it-up-first/" data-good-for="everyone">
+              <span class="kicker">Process</span>
+              <h3>Don&#x27;t clean it up first</h3>
+              <p>Why tidying up before you fix something hides the clues, and what to do instead.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/late-or-stuck/" data-good-for="everyone">
+              <span class="kicker">Money In</span>
+              <h3>Is that invoice late, or is it stuck?</h3>
+              <p>Why some invoices don&#x27;t move however often you chase, and how to tell which ones.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/call-to-cash/" data-good-for="everyone">
+              <span class="kicker">Money In</span>
+              <h3>Where work gets lost between the first call and getting paid</h3>
+              <p>Four gaps where good work slips away, and how to close them.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/paying-more-than-you-agreed/" data-good-for="everyone">
+              <span class="kicker">Costs Down</span>
+              <h3>Are you paying more than you agreed?</h3>
+              <p>How overpayments creep in, and a simple check before the money goes out.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/job-not-ready/" data-good-for="everyone">
+              <span class="kicker">Problems Caught Early</span>
+              <h3>The crew turned up. The job couldn&#x27;t start.</h3>
+              <p>Why jobs get booked before they&#x27;re ready, and what to check first.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/renewals/" data-good-for="everyone">
+              <span class="kicker">Problems Caught Early</span>
+              <h3>Don&#x27;t let your customer be the one who spots it&#x27;s run out</h3>
+              <p>Why renewals get missed, and how to keep track of them all in one list.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/no-deadline/" data-good-for="everyone">
+              <span class="kicker">People</span>
+              <h3>The part of your job with no deadline</h3>
+              <p>Why the big decisions never get made, and how to give them a day in the diary.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/busiest-customer/" data-good-for="everyone">
+              <span class="kicker">Money In</span>
+              <h3>Your busiest customer might not be your best one</h3>
+              <p>How good customers quietly stop paying their way, and three ways to put it right.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/do-it-myself/" data-good-for="everyone">
+              <span class="kicker">People</span>
+              <h3>&quot;I&#x27;ll just do it myself&quot;</h3>
+              <p>It&#x27;s quicker today. Here&#x27;s what it adds up to, and how to start letting go.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/written-down-on-the-day/" data-good-for="facilities trades">
+              <span class="kicker">Money In</span>
+              <h3>If it wasn&#x27;t written down on the day, it&#x27;s hard to bill</h3>
+              <p>Why extras go unbilled or get argued over, and the two-minute habit that helps.</p>
+              <span class="more">Read article</span>
+            </a>
 
             <!-- Copy this card into any of the three article sections, then remove the comment markers around your copy.
             <a class="res-item res-card" href="/resources/your-article-slug/" data-good-for="everyone">
@@ -357,12 +655,31 @@
         <section class="res-section" id="what-weve-found" aria-labelledby="found-title">
           <h2 id="found-title">What we've found</h2>
           <div class="res-grid">
+            <a class="res-item res-card" href="/resources/ten-yard-distributor/" data-good-for="everyone wholesale">
+              <span class="kicker">People</span>
+              <h3>What we found at a ten-yard distributor</h3>
+              <p>54 activities, 15 with no owner, and how a written routine fixed it.</p>
+              <span class="more">Read article</span>
+            </a>
           </div>
         </section>
 
         <section class="res-section" id="real-life" aria-labelledby="real-title">
           <h2 id="real-title">Seeing systems in real life</h2>
+          <p class="res-intro">The same things that trip up a growing business turn up in football, music and history too. Here&#x27;s what we noticed.</p>
           <div class="res-grid">
+            <a class="res-item res-card" href="/resources/chinese-football/" data-good-for="everyone">
+              <span class="kicker">Real Life</span>
+              <h3>Why money couldn&#x27;t fix Chinese football</h3>
+              <p>Huge backing, a national plan and one World Cup. What happens when you pay for the result and skip the parts that produce it.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/vevo/" data-good-for="everyone">
+              <span class="kicker">Real Life</span>
+              <h3>Vevo did its job. Then the job went away.</h3>
+              <p>Why the most useful question about any step in your business is what problem it was there to solve.</p>
+              <span class="more">Read article</span>
+            </a>
           </div>
         </section>
 
@@ -429,6 +746,58 @@
 t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});
 b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
 document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();
+</script>
+<script>
+/* "Why does this keep happening?" picker */
+(function () {
+  var root = document.getElementById('why'); if (!root) return;
+  var QS = [{"key": "owner", "gaps": ["mine", "unsure", "everyone"]}, {"key": "cover", "gaps": ["wait", "me"]}, {"key": "found", "gaps": ["late", "outside", "chance"]}, {"key": "details", "gaps": ["few", "head"]}], GAPS = {"owner": {"name": "Nobody clearly owns it", "area": "People", "line": "When a job belongs to everyone, or ends up with you, it gets done by whoever notices.", "links": [{"t": "Who owns it?", "u": "/resources/who-owns-it/"}, {"t": "Try this week: Put a name next to your ten weekly jobs", "u": "#put-a-name-next-to-your-ten-weekly-jobs"}]}, "cover": {"name": "It rests on one person", "area": "People", "line": "If the work waits, or comes back to you, when one person is off, it isn't written down anywhere.", "links": [{"t": "What we found at a ten-yard distributor", "u": "/resources/ten-yard-distributor/"}]}, "found": {"name": "You find out too late", "area": "Process", "line": "If a regular check doesn't catch it, a customer or a supplier will.", "links": [{"t": "The nine numbers every owner should be able to see", "u": "/resources/nine-numbers/"}]}, "details": {"name": "The details are in too many places", "area": "Platform", "line": "When the same details live in several places, or in someone's head, sooner or later they stop matching.", "links": [{"t": "Making your software work for you", "u": "/resources/making-software-work/"}]}, "none": {"name": "No obvious gap", "area": "", "line": "Your answers don't point to one weak spot. Seeing the right numbers each week will show you where to look next.", "links": [{"t": "The nine numbers every owner should be able to see", "u": "/resources/nine-numbers/"}]}};
+  var box = root.querySelector('.why-result'), prog = root.querySelector('.why-progress');
+  function links(ul, list) {
+    ul.innerHTML = '';
+    list.forEach(function (l) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = l.u; a.textContent = l.t;
+      if (l.u.charAt(0) === '#') a.addEventListener('click', function () {
+        var d = document.getElementById(l.u.slice(1)); if (d) d.open = true;
+      });
+      li.appendChild(a); ul.appendChild(li);
+    });
+  }
+  function update() {
+    var answered = 0, gaps = [];
+    QS.forEach(function (q) {
+      var c = root.querySelector('input[name="why-' + q.key + '"]:checked');
+      if (c) { answered++; if (q.gaps.indexOf(c.value) > -1) gaps.push(q.key); }
+    });
+    if (answered < QS.length) {
+      box.hidden = true;
+      prog.hidden = answered === 0;
+      prog.textContent = (QS.length - answered) + ' to go.';
+      return;
+    }
+    prog.hidden = true;
+    var first = GAPS[gaps[0] || 'none'];
+    box.querySelector('h3').textContent = first.name;
+    box.querySelector('.why-line').textContent = first.line;
+    links(box.querySelector('.why-links'), first.links);
+    var also = box.querySelector('.why-also'), ul = also.querySelector('ul');
+    ul.innerHTML = '';
+    gaps.slice(1).forEach(function (k) {
+      var g = GAPS[k], li = document.createElement('li'), s = document.createElement('strong'), l = document.createElement('ul');
+      s.textContent = g.name; l.className = 'why-links'; links(l, g.links);
+      li.appendChild(s); li.appendChild(l); ul.appendChild(li);
+    });
+    also.hidden = gaps.length < 2;
+    box.hidden = false;
+  }
+  root.addEventListener('change', update);
+})();
+/* Open a "Try this week" item when the page is opened at its link */
+(function () {
+  function openHash() { var d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; }
+  openHash(); window.addEventListener('hashchange', openHash);
+})();
 </script>
 </body>
 </html>
