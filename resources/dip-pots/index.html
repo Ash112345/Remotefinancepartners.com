@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The £106,438 dip pot | Remote Finance Partners</title>
+  <meta name="description" content="How a tub of sauce ended up in front of a judge, and what it says about your records.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B1F3B;
+      --green: #1F6F54;
+      --green-dark: #17553F;
+      --sage: #D7E7DD;
+      --sage-light: #EEF5F0;
+      --paper: #FBFCFA;
+      --muted: #4A5A6A;
+      --line: #C4D6CB;
+      --font: "DM Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      --display: "Playfair Display", Georgia, "Times New Roman", serif;
+      --wrap: 1180px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--navy);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+    .skip {
+      position: absolute; left: -999px; top: 0;
+      background: var(--navy); color: #fff; padding: .75rem 1rem; z-index: 10;
+    }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    /* Type */
+    h1, h2, h3 {
+      font-family: var(--display);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.005em;
+      margin: 0;
+    }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.5rem); max-width: 14ch; }
+    h2 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); max-width: 18ch; }
+    h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+    p { margin: 0 0 1em; max-width: 62ch; }
+    .kicker {
+      display: block;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--green);
+      margin-bottom: .9rem;
+    }
+    .lede { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; max-width: 40ch; }
+
+    /* Buttons */
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+    .btn {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      padding: .95rem 1.4rem;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      transition: background-color .15s ease, color .15s ease;
+    }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-secondary { border-color: var(--navy); color: var(--navy); }
+    .btn-secondary:hover { background: var(--navy); color: #fff; }
+    .btn-light { background: var(--sage); color: var(--navy); }
+    .btn-light:hover { background: #fff; }
+    .btn-outline-light { border-color: var(--sage); color: #fff; }
+    .btn-outline-light:hover { background: var(--sage); color: var(--navy); }
+
+    /* Header and nav */
+    .site-header { border-bottom: 1px solid var(--line); background: var(--paper); color: var(--navy); }
+    .site-header .wrap {
+      display: flex; align-items: center; flex-wrap: wrap;
+      gap: .75rem 1.75rem; padding-top: 1rem; padding-bottom: 1rem;
+    }
+    .wordmark {
+      font-family: var(--display); font-weight: 700; font-size: 1.35rem;
+      text-decoration: none; letter-spacing: -0.005em; margin-right: auto;
+    }
+    .site-nav { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+    .site-nav a { text-decoration: none; font-weight: 600; font-size: .98rem; padding: .25rem 0; border-bottom: 2px solid transparent; }
+    .site-nav a:hover { color: var(--green); }
+    .site-nav a[aria-current="page"] { color: var(--green); border-bottom-color: var(--green); }
+    .site-header .btn { padding: .6rem 1rem; font-size: .95rem; white-space: nowrap; }
+    @media (max-width: 720px) {
+      .site-nav { order: 3; width: 100%; gap: 1.25rem; }
+    }
+    @media (max-width: 480px) { .wordmark { font-size: 1.15rem; line-height: 1.15; } }
+
+    /* Sections */
+    section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
+    section h2 { margin-bottom: 1.5rem; }
+
+    /* Hero */
+    .hero { padding-top: clamp(3.5rem, 8vw, 6.5rem); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+    .hero h1 { margin-bottom: 1.5rem; }
+
+    /* Library */
+    .library { background: var(--sage-light); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .empty { border-left: 4px solid var(--green); padding-left: 1.5rem; max-width: 62ch; }
+    .empty h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 1rem; }
+    .empty p { font-size: 1.12rem; }
+
+    /* Article cards: one .res-card per article */
+    .res-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 800px) { .res-grid { grid-template-columns: repeat(3, 1fr); } }
+    .res-card {
+      display: flex; flex-direction: column; text-decoration: none;
+      background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--green); border-radius: 8px;
+      padding: 1.5rem 1.5rem 1.4rem; transition: box-shadow .15s, transform .15s;
+    }
+    .res-card:hover { box-shadow: 0 10px 24px rgba(11,31,59,.08); transform: translateY(-2px); }
+    .res-card .kicker { margin-bottom: .5rem; }
+    .res-card h3 { font-size: 1.5rem; margin-bottom: .75rem; }
+    .res-card p { color: var(--muted); margin: 0; }
+    .res-card .more { margin-top: auto; padding-top: 1rem; font-weight: 700; color: var(--green); }
+    .res-card:hover h3 { color: var(--green); }
+
+    /* Resource sections, filter and items */
+    .library > .wrap > .res-section { padding: 0; }
+    .res-section + .res-section, .res-filter + .res-none + .res-section, .res-filter + .res-section { margin-top: clamp(3rem, 6vw, 4.5rem); }
+    .res-section h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: 1.5rem; }
+    .res-section:not(:has(.res-item)) { display: none; }
+    .library:has(.res-item) .empty { display: none; }
+    .library:not(:has(.res-item)) .res-filter { display: none; }
+    .res-section.is-empty, .res-item.is-hidden { display: none; }
+    .res-intro { color: var(--muted); font-size: 1.1rem; max-width: 60ch; margin: -.6rem 0 1.6rem; }
+    .res-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin-bottom: 1rem; }
+    .res-filter-label { font-weight: 700; margin-right: .4rem; }
+    .res-filter button {
+      font: inherit; font-size: .95rem; font-weight: 600; color: var(--navy); cursor: pointer;
+      background: var(--paper); border: 2px solid var(--line); border-radius: 999px; padding: .45rem 1rem;
+    }
+    .res-filter button:hover { border-color: var(--green); }
+    .res-filter button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+    .res-none { margin-top: 1.5rem; color: var(--muted); }
+
+    .try-list { display: grid; gap: 1rem; }
+    .try-item { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 0 8px 8px 0; }
+    .try-item summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      padding: 1.25rem 1.5rem;
+    }
+    .try-item summary::-webkit-details-marker { display: none; }
+    .try-item summary::after { content: "+"; font-size: 1.6rem; line-height: 1; color: var(--green); flex: 0 0 auto; }
+    .try-item[open] summary::after { content: "\2212"; }
+    .try-head { display: flex; flex-direction: column; gap: .25rem; }
+    .try-head .kicker { margin: 0; }
+    .try-title { font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.2; }
+    .try-time { margin-left: auto; font-size: .9rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .try-body { padding: 0 1.5rem 1.5rem; }
+    .try-steps { margin: 0 0 1rem; padding-left: 1.4rem; }
+    .try-steps li { margin-bottom: .35rem; }
+    .try-tells { background: var(--sage-light); padding: .75rem 1rem; border-radius: 6px; }
+    .try-body .more, .res-card .more { font-weight: 700; color: var(--green); }
+    .try-body .more::after, .res-card .more::after { content: " \2192"; }
+
+    /* "Why does this keep happening?" picker */
+    .why { background: var(--navy); color: #fff; padding: clamp(3rem, 7vw, 4.5rem) 0; scroll-margin-top: 90px; }
+    .why h2 { color: #fff; font-size: clamp(1.9rem, 4vw, 2.8rem); max-width: none; margin-bottom: .6rem; }
+    .why-intro { color: #C9D3E0; font-size: 1.12rem; max-width: 56ch; margin: 0 0 2rem; }
+    .why fieldset { border: 0; margin: 0 0 1.5rem; padding: 0; min-width: 0; }
+    .why legend { font-weight: 700; font-size: 1.08rem; margin-bottom: .8rem; padding: 0; color: #fff; }
+    .why legend span { color: #8FD3B2; margin-right: .4rem; }
+    .why-opts { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .why-opts label { position: relative; cursor: pointer; }
+    .why-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .why-opts span { display: inline-block; font-size: .98rem; font-weight: 600; line-height: 1.3; color: #fff;
+      border: 2px solid rgba(255,255,255,.28); border-radius: 999px; padding: .55rem 1.1rem; transition: background-color .15s, border-color .15s; }
+    .why-opts label:hover span { border-color: #8FD3B2; }
+    .why-opts input:checked + span { background: var(--green); border-color: var(--green); }
+    .why-opts input:focus-visible + span { outline: 3px solid #8FD3B2; outline-offset: 2px; }
+    .why-progress { color: #C9D3E0; font-size: .95rem; margin: .4rem 0 0; }
+    .why-result { background: #fff; color: var(--navy); border-radius: 14px; border-left: 6px solid var(--green);
+      padding: clamp(1.3rem, 3vw, 2rem); margin-top: 1rem; max-width: 760px; }
+    .why-result[hidden], .why-also[hidden], .why-progress[hidden] { display: none; }
+    .why-k { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: .4rem; }
+    .why-result h3 { font-size: clamp(1.5rem, 3vw, 1.9rem); line-height: 1.2; margin: 0 0 .6rem; }
+    .why-result p { margin: 0 0 .8rem; color: #303F4A; max-width: 60ch; }
+    .why-links { list-style: none; margin: 0 0 1rem; padding: 0; }
+    .why-links li { margin: .35rem 0; }
+    .why-links a { font-weight: 700; color: var(--green); }
+    .why-links a::after { content: " \2192"; }
+    .why-also { border-top: 1px solid #DDE3EA; padding-top: 1rem; margin-top: .4rem; }
+    .why-also h4 { margin: 0 0 .5rem; font-size: .95rem; }
+    .why-also > ul { margin: 0; padding: 0; list-style: none; }
+    .why-also > ul > li { margin: 0 0 .8rem; }
+    .why-also strong { display: block; }
+    .why-also .why-links { margin: .2rem 0 0; }
+    .why-call { display: inline-block; margin-top: .6rem; font-weight: 700; color: #fff; background: var(--green); text-decoration: none;
+      padding: .75rem 1.25rem; border-radius: 999px; }
+    .why-call:hover { background: var(--green-dark); }
+    @media (prefers-reduced-motion: no-preference) { .why-result:not([hidden]) { animation: whyIn .35s ease; } }
+    @keyframes whyIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* Contact */
+    .contact { background: var(--green); color: #fff; }
+    .contact .kicker { color: var(--sage); }
+    .contact p { font-size: 1.2rem; }
+
+    /* Footer */
+    .site-footer { background: var(--navy); color: var(--sage); padding: 2.5rem 0; font-size: .92rem; }
+    .site-footer .wrap { display: flex; flex-wrap: wrap; gap: .5rem 2rem; justify-content: space-between; }
+    .site-footer strong { color: #fff; font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+    .legal { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+    @media (max-width: 480px) {
+      .site-header .wrap { column-gap: .6rem; }
+      .wordmark { font-size: 1.02rem; }
+      .site-header .btn { font-size: .82rem; padding: .5rem .7rem; }
+    }
+  /* Main site navigation (shared with home page) */
+#gnav,#gnav *{box-sizing:border-box}
+:where(#gnav) :where(ul,li,h4){margin:0;padding:0}
+:where(#gnav) a{text-decoration:none}
+#gnav .gn-wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+#gnav{font-family:'DM Sans',system-ui,sans-serif}
+#gnav h4{font-family:'DM Sans',system-ui,sans-serif}
+#gnav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);border-bottom:1px solid #DDE3EA;backdrop-filter:blur(6px)}
+.gn-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.gn-logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;color:#0B1F3B;white-space:nowrap}
+.gn-logo span{color:#1F6F54}
+.gn-links{display:flex;align-items:center;gap:26px;list-style:none;white-space:nowrap}
+.gn-links > li > a,.gn-links > li > button{font-family:inherit;font-size:.95rem;font-weight:500;color:#303F4A;background:none;border:none;cursor:pointer;padding:8px 0}
+.gn-links > li > a:hover,.gn-links > li > button:hover{color:#1F6F54}
+.gn-links .gn-active{color:#0B1F3B;font-weight:600}
+.gn-links > li > a.gn-cta{background:#1F6F54;color:#FFFFFF;padding:10px 20px;border-radius:999px;font-weight:600}
+.gn-links > li > a.gn-cta:hover{background:#175a43;color:#FFFFFF}
+.gn-drop{position:relative}
+.gn-drop > button::after{content:"";display:inline-block;margin-left:7px;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px)}
+.gn-dropdown{position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);background:#FFFFFF;border:1px solid #DDE3EA;border-radius:14px;box-shadow:0 18px 40px rgba(11,31,59,.12);padding:26px;display:none;grid-template-columns:repeat(3,minmax(200px,1fr));gap:26px;width:max-content;max-width:760px}
+.gn-drop:hover .gn-dropdown,.gn-drop.open .gn-dropdown{display:grid}
+.gn-drop::before{content:"";position:absolute;top:100%;left:0;right:0;height:16px}
+.gn-group h4{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:#1F6F54;margin-bottom:10px;font-weight:700}
+.gn-dropdown{white-space:normal}
+.gn-group a{display:block;color:#303F4A;font-size:.94rem;padding:6px 0}
+.gn-group a:hover{color:#1F6F54}
+.gn-toggle{display:none;background:none;border:none;cursor:pointer;width:40px;height:40px;position:relative}
+.gn-toggle span,.gn-toggle span::before,.gn-toggle span::after{position:absolute;left:8px;width:24px;height:2px;background:#0B1F3B;content:"";transition:transform .2s}
+.gn-toggle span{top:19px}
+.gn-toggle span::before{top:-7px;left:0}
+.gn-toggle span::after{top:7px;left:0}
+@media (max-width:1080px){
+  .gn-toggle{display:block}
+  .gn-links{display:none;position:absolute;top:72px;left:0;right:0;background:#FFFFFF;border-bottom:1px solid #DDE3EA;flex-direction:column;align-items:stretch;gap:0;padding:12px 24px 24px;max-height:calc(100vh - 72px);overflow-y:auto}
+  #gnav.open .gn-links{display:flex}
+  .gn-links > li{border-bottom:1px solid #DDE3EA}
+  .gn-links > li:last-child{border-bottom:none;padding-top:16px}
+  .gn-links > li > a,.gn-links > li > button{display:block;width:100%;text-align:left;padding:14px 0}
+  .gn-links > li > a.gn-cta{text-align:center;padding:14px 20px}
+  .gn-drop:hover .gn-dropdown{display:none}
+  .gn-drop.open .gn-dropdown{display:grid}
+  .gn-dropdown{position:static;transform:none;box-shadow:none;border:none;padding:0 0 16px;grid-template-columns:1fr;gap:16px;width:auto}
+  .gn-drop::before{display:none}
+}
+
+    /* Article pages */
+    .art-hero { padding: clamp(3rem, 7vw, 5rem) 0 clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+    .narrow { max-width: 780px; }
+    .art-back { display: inline-block; font-weight: 600; color: var(--muted); text-decoration: none; margin-bottom: 1.6rem; }
+    .art-back:hover { color: var(--green); }
+    .art-hero .kicker { display: inline-block; font-weight: 700; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--green); padding-left: 12px; border-left: 4px solid currentColor; margin-bottom: 1rem; }
+    .art-hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); max-width: 22ch; line-height: 1.1; }
+    .standfirst { font-size: clamp(1.2rem, 2.2vw, 1.4rem); line-height: 1.5; margin: 1.4rem 0 0; max-width: 40ch; }
+    .art-body { padding: clamp(2.5rem, 6vw, 4rem) 0; }
+    .art-body p, .art-body li { font-size: 1.12rem; line-height: 1.7; }
+    .art-body p { margin: 0 0 1.15rem; }
+    .art-body h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); max-width: none; margin: 2.6rem 0 1rem; line-height: 1.2; }
+    .art-body ul, .art-body ol { margin: 0 0 1.4rem; padding-left: 1.4rem; }
+    .art-body li { margin-bottom: .5rem; }
+    .art-body li::marker { color: var(--green); font-weight: 700; }
+    .art-body h3 { font-family: var(--display); font-size: clamp(1.25rem, 2.4vw, 1.5rem); margin: 1.8rem 0 .7rem; line-height: 1.25; }
+    .art-body h2 + h3 { margin-top: 0; }
+    .art-body a { color: var(--green); font-weight: 600; }
+    .phone-msg { max-width: 30rem; margin: 1.6rem 0 2rem; padding: 1rem 1.2rem; background: #fff; border: 1px solid var(--line);
+      border-radius: 18px 18px 18px 4px; box-shadow: 0 6px 18px rgba(11,31,59,.08); }
+    .phone-msg p { margin: 0; font-size: 1.05rem; line-height: 1.55; }
+    .art-body blockquote { margin: 2.4rem 0; padding: 0 0 0 1.4rem; border-left: 5px solid var(--green); }
+    .art-body blockquote p { font-family: var(--display); font-weight: 700; font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.3; margin: 0; }
+    .week { background: var(--sage-light); border-radius: 10px; padding: 1.6rem 1.8rem; margin-top: 2.6rem; }
+    .week h2 { margin-top: 0; font-size: 1.5rem; }
+    .week p:last-child { margin-bottom: 0; }
+    .art-sources { padding: 0 0 clamp(2.5rem, 5vw, 3.5rem); }
+    .art-sources h2 { font-size: 1.2rem; font-family: var(--font); margin-bottom: .6rem; }
+    .art-sources ul { margin: 0; padding-left: 1.2rem; color: var(--muted); font-size: .98rem; }
+    .art-next { padding: 0 0 clamp(3rem, 6vw, 4.5rem); }
+    .art-next > .wrap > .label { display: block; font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .8rem; }
+    .art-next .res-card { max-width: 520px; }
+    .art-sources a { color: var(--muted); }
+    .art-sources a:hover { color: var(--green); }
+    .art-note { padding: 0 0 1.6rem; }
+    .art-note p { margin: 0; font-size: .95rem; color: var(--muted); font-style: italic; }
+    .art-nextstep { margin: 1.6rem 0 0; }
+    .art-nextstep .label { display: block; font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
+    .art-nextstep a { font-weight: 700; color: var(--green); font-size: 1.1rem; }
+    .art-nextstep a::after { content: " \2192"; }
+    .art-lead { padding: 0 0 clamp(2.5rem, 5vw, 3.5rem); }
+    .art-lead p { font-size: 1.2rem; line-height: 1.6; margin: 0; max-width: 46ch; }
+    .contact-navy { background: var(--navy); border-bottom: 1px solid rgba(255,255,255,.14); }
+    .contact-navy .kicker { color: #8FD3B2; }
+    .contact-navy .contact-small { font-size: .98rem; color: #C9D3E0; margin: 1.2rem 0 0; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header id="gnav">
+    <div class="gn-wrap gn-inner">
+      <a href="/" class="gn-logo">Remote Finance <span>Partners</span></a>
+      <button class="gn-toggle" id="gnToggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+      <ul class="gn-links">
+        <li><a href="/">Home</a></li>
+        <li class="gn-drop" id="gnDrop">
+          <button type="button" aria-expanded="false" aria-haspopup="true">Quick wins</button>
+          <div class="gn-dropdown">
+            <div class="gn-group">
+              <h4>Money in</h4>
+              <a href="/credit-control/">Credit control and overdue invoices</a>
+              <a href="/enquiries-to-payment/">Enquiries to payment</a>
+            </div>
+            <div class="gn-group">
+              <h4>Costs down</h4>
+              <a href="/supplier-overpayments/">Supplier and subcontractor overpayments</a>
+            </div>
+            <div class="gn-group">
+              <h4>Problems caught early</h4>
+              <a href="/job-and-delivery-checks/">Job and delivery checks</a>
+              <a href="/compliance-tracking/">Compliance and renewal tracking</a>
+            </div>
+          </div>
+        </li>
+        <li><a href="/how-we-work/">How we work</a></li>
+        <li><a href="/selling-your-business/">Selling your business</a></li>
+        <li><a href="/partners/">Partners</a></li>
+        <li><a href="/resources/" class="gn-active">Resources</a></li>
+        <li><a href="https://calendar.app.google/TVanDkYEdQWnCiaS9" class="gn-cta" target="_blank" rel="noopener">Book an intro call</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="art-hero">
+      <div class="wrap narrow">
+        <a class="art-back" href="/resources/">&larr; Resources</a><br>
+        <span class="kicker">Real Life</span>
+        <h1>The £106,438 dip pot</h1>
+        <p class="standfirst">A company that runs KFC restaurants went to a tribunal over the little pots of dip in its meal deals. There was more than £100,000 riding on it.</p>
+      </div>
+    </section>
+
+    <article class="art-body">
+      <div class="wrap narrow">
+<p>Queenscourt ran around 50 KFC restaurants in the UK. For years it had charged VAT on its takeaway meal deals as one thing: chicken, chips, drink and dip, all at the full rate.</p>
+<p>Then it took another look. If you buy a cold dip on its own to take away, there's no VAT to pay. So why should it be taxed because it came in the same bag as the chicken? The company asked for the money back. The dips alone came to £106,438.</p>
+<h2>It wasn't quick</h2>
+<p>The tax office paid the first claim. When a second one came in, it changed its mind and asked for the dip money back. Queenscourt went to a tribunal and lost. It appealed, and in May 2026 it won.</p>
+<p>That may not be the end of it. By October, the tax office was asking for permission to appeal.</p>
+<h2>What's this got to do with you?</h2>
+<p>You probably don't sell dips. The useful part comes earlier. Somebody looked at a thing they'd done the same way for years and asked, "Is that right?" And the company could put a figure on the answer.</p>
+<p>You can only do that if you've kept the details. If your records say "meal deal, £8.99", you've got a total. If they show what was in the bag, you've got something you can check.</p>
+<p>The same goes for a lot of money that's owed to businesses:</p>
+<ul>
+<li>the hire charge that ran a week too long</li>
+<li>the supplier credit nobody used</li>
+<li>the extra hour on a job nobody billed</li>
+<li>the discount you agreed and never received</li>
+</ul>
+<p>They're all small. They're easy to miss when everything gets lumped into one line. And you can't ask for it back if you can't show it.</p>
+<h2>You need time to look, too</h2>
+<p>Records don't find anything on their own. Somebody has to have an hour to go through them. If everyone's flat out just keeping up, that hour never comes.</p>
+<blockquote>
+<p>You can't claim what you can't show.</p>
+</blockquote>
+<div class="week">
+<h2>One thing to do this week</h2>
+<p>Pick one supplier bill and one customer invoice from last month. Could you explain every line to someone who wasn't there? If not, what's missing?</p>
+</div>
+
+      </div>
+    </article>
+
+    <section class="art-note"><div class="wrap narrow">
+      <p>This is a story about keeping good records, not tax advice. Speak to your accountant about VAT.</p>
+    </div></section>
+    <section class="art-sources"><div class="wrap narrow">
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://www.gov.uk/tax-and-chancery-tribunal-decisions/queenscourt-limited-v-the-commissioners-for-his-majestys-revenue-and-customs-2026-ukut-00195-tcc" target="_blank" rel="noopener">Upper Tribunal decision</a></li>
+        <li><a href="https://vatclinic.com/sectors/food/meal-deals" target="_blank" rel="noopener">VAT Clinic, on the possible appeal</a></li>
+      </ul>
+    </div></section>
+    <section class="art-next"><div class="wrap narrow">
+      <span class="label">Read next</span>
+      <a class="res-card" href="/resources/written-down-on-the-day/" data-good-for="facilities trades">
+              <span class="kicker">Money In</span>
+              <h3>If it wasn&#x27;t written down on the day, it&#x27;s hard to bill</h3>
+              <p>Why extras go unbilled or get argued over, and the two-minute habit that helps.</p>
+              <span class="more">Read article</span>
+            </a>
+      <p class="art-nextstep"><span class="label">Next step</span><a href="/supplier-overpayments/">Supplier and subcontractor overpayments</a></p>
+    </div></section>
+    <section class="art-lead"><div class="wrap narrow">
+      <p>Book a free 30-minute call and we&#x27;ll show you where to start.</p>
+    </div></section>
+    <section class="contact contact-navy" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <span class="kicker">Talk to Us</span>
+        <h2 id="contact-title">Let&#x27;s see what your records could be telling you.</h2>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://calendar.app.google/TVanDkYEdQWnCiaS9">Book an intro call</a>
+          <a class="btn btn-outline-light" href="mailto:Ash@remotefinancepartners.com">Email Ash directly</a>
+        </div>
+        <p class="contact-small">A straight conversation. If we are not the right fit, we will say so.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <strong>Remote Finance Partners</strong>
+      <div class="legal">
+        <a href="/privacy.html">Privacy Policy</a>
+        <span>A trading name of Brilserve Ltd</span>
+        <span>Company No. 08590849</span>
+        <span>Registered in England &amp; Wales</span>
+      </div>
+    </div>
+  </footer>
+<script>
+(function(){var n=document.getElementById('gnav'),t=document.getElementById('gnToggle'),d=document.getElementById('gnDrop'),b=d.querySelector('button');
+t.addEventListener('click',function(){var o=n.classList.toggle('open');t.setAttribute('aria-expanded',o?'true':'false')});
+b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')});
+document.addEventListener('click',function(e){if(!d.contains(e.target)){d.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();
+</script>
+<script>
+/* "Why does this keep happening?" picker */
+(function () {
+  var root = document.getElementById('why'); if (!root) return;
+  var QS = [{"key": "owner", "gaps": ["mine", "unsure", "everyone"]}, {"key": "cover", "gaps": ["wait", "me"]}, {"key": "found", "gaps": ["late", "outside", "chance"]}, {"key": "details", "gaps": ["few", "head"]}], GAPS = {"owner": {"name": "Nobody clearly owns it", "area": "People", "line": "When a job belongs to everyone, or ends up with you, it gets done by whoever notices.", "links": [{"t": "Who owns it?", "u": "/resources/who-owns-it/"}, {"t": "Try this week: Put a name next to your ten weekly jobs", "u": "#put-a-name-next-to-your-ten-weekly-jobs"}]}, "cover": {"name": "It rests on one person", "area": "People", "line": "If the work waits, or comes back to you, when one person is off, it isn't written down anywhere.", "links": [{"t": "What we found at a ten-yard distributor", "u": "/resources/ten-yard-distributor/"}]}, "found": {"name": "You find out too late", "area": "Process", "line": "If a regular check doesn't catch it, a customer or a supplier will.", "links": [{"t": "The nine numbers every owner should be able to see", "u": "/resources/nine-numbers/"}]}, "details": {"name": "The details are in too many places", "area": "Platform", "line": "When the same details live in several places, or in someone's head, sooner or later they stop matching.", "links": [{"t": "Making your software work for you", "u": "/resources/making-software-work/"}]}, "none": {"name": "No obvious gap", "area": "", "line": "Your answers don't point to one weak spot. Seeing the right numbers each week will show you where to look next.", "links": [{"t": "The nine numbers every owner should be able to see", "u": "/resources/nine-numbers/"}]}};
+  var box = root.querySelector('.why-result'), prog = root.querySelector('.why-progress');
+  function links(ul, list) {
+    ul.innerHTML = '';
+    list.forEach(function (l) {
+      var li = document.createElement('li'), a = document.createElement('a');
+      a.href = l.u; a.textContent = l.t;
+      if (l.u.charAt(0) === '#') a.addEventListener('click', function () {
+        var d = document.getElementById(l.u.slice(1)); if (d) d.open = true;
+      });
+      li.appendChild(a); ul.appendChild(li);
+    });
+  }
+  function update() {
+    var answered = 0, gaps = [];
+    QS.forEach(function (q) {
+      var c = root.querySelector('input[name="why-' + q.key + '"]:checked');
+      if (c) { answered++; if (q.gaps.indexOf(c.value) > -1) gaps.push(q.key); }
+    });
+    if (answered < QS.length) {
+      box.hidden = true;
+      prog.hidden = answered === 0;
+      prog.textContent = (QS.length - answered) + ' to go.';
+      return;
+    }
+    prog.hidden = true;
+    var first = GAPS[gaps[0] || 'none'];
+    box.querySelector('h3').textContent = first.name;
+    box.querySelector('.why-line').textContent = first.line;
+    links(box.querySelector('.why-links'), first.links);
+    var also = box.querySelector('.why-also'), ul = also.querySelector('ul');
+    ul.innerHTML = '';
+    gaps.slice(1).forEach(function (k) {
+      var g = GAPS[k], li = document.createElement('li'), s = document.createElement('strong'), l = document.createElement('ul');
+      s.textContent = g.name; l.className = 'why-links'; links(l, g.links);
+      li.appendChild(s); li.appendChild(l); ul.appendChild(li);
+    });
+    also.hidden = gaps.length < 2;
+    box.hidden = false;
+  }
+  root.addEventListener('change', update);
+})();
+/* Open a "Try this week" item when the page is opened at its link */
+(function () {
+  function openHash() { var d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') d.open = true; }
+  openHash(); window.addEventListener('hashchange', openHash);
+})();
+</script>
+</body>
+</html>
