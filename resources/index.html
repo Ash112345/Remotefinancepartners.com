@@ -129,12 +129,14 @@
     @media (min-width: 800px) { .res-grid { grid-template-columns: repeat(3, 1fr); } }
     .res-card {
       display: flex; flex-direction: column; text-decoration: none;
-      background: var(--paper); border-top: 2px solid var(--navy); padding: 1.5rem 0 0;
+      background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--green); border-radius: 8px;
+      padding: 1.5rem 1.5rem 1.4rem; transition: box-shadow .15s, transform .15s;
     }
+    .res-card:hover { box-shadow: 0 10px 24px rgba(11,31,59,.08); transform: translateY(-2px); }
     .res-card .kicker { margin-bottom: .5rem; }
     .res-card h3 { font-size: 1.5rem; margin-bottom: .75rem; }
     .res-card p { color: var(--muted); margin: 0; }
-    .res-card .more { margin-top: 1rem; font-weight: 700; color: var(--green); }
+    .res-card .more { margin-top: auto; padding-top: 1rem; font-weight: 700; color: var(--green); }
     .res-card:hover h3 { color: var(--green); }
 
     /* Resource sections, filter and items */
@@ -175,6 +177,7 @@
     .try-tells { background: var(--sage-light); padding: .75rem 1rem; border-radius: 6px; }
     .try-body .more, .res-card .more { font-weight: 700; color: var(--green); }
     .try-body .more::after, .res-card .more::after { content: " \2192"; }
+
 
 
     /* "Why does this keep happening?" picker */
