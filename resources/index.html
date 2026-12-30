@@ -148,6 +148,10 @@
     .library:not(:has(.res-item)) .res-filter { display: none; }
     .res-section.is-empty, .res-item.is-hidden { display: none; }
     .res-intro { color: var(--muted); font-size: 1.1rem; max-width: 60ch; margin: -.6rem 0 1.6rem; }
+    .res-more { display: block; margin: 1.8rem auto 0; font: inherit; font-weight: 700; color: var(--green); background: var(--paper);
+      border: 2px solid var(--green); border-radius: 999px; padding: .7rem 1.6rem; cursor: pointer; }
+    .res-more:hover { background: var(--green); color: #fff; }
+    .res-more[hidden], .res-item.is-more { display: none; }
     .res-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin-bottom: 1rem; }
     .res-filter-label { font-weight: 700; margin-right: .4rem; }
     .res-filter button {
@@ -676,6 +680,66 @@
               <p>Where AI is heading for growing businesses, and what has to be in place first.</p>
               <span class="more">Read article</span>
             </a>
+            <a class="res-item res-card" href="/resources/run-without-you/" data-good-for="everyone">
+              <span class="kicker">People</span>
+              <h3>Can your business run without you?</h3>
+              <p>Picture two weeks away with your phone off. Which part would stop first?</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/four-kinds-of-work/" data-good-for="everyone">
+              <span class="kicker">People</span>
+              <h3>The four kinds of work in your business</h3>
+              <p>Three of them have an obvious owner. The fourth is where things go missing.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/only-what-needs-you/" data-good-for="everyone">
+              <span class="kicker">Process</span>
+              <h3>Only hear about what needs you</h3>
+              <p>How to stop checking everything, without going blind to what&#x27;s happening.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/build-a-raci/" data-good-for="everyone">
+              <span class="kicker">People</span>
+              <h3>Who does what? Build a RACI in an hour</h3>
+              <p>A simple grid that shows who does each step, who answers for it, and where the gaps are.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/stock-never-matches/" data-good-for="wholesale">
+              <span class="kicker">Process</span>
+              <h3>Why your stock never matches your sales</h3>
+              <p>Before you suspect anyone, look for something that moved without being written down.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/delivered-twice/" data-good-for="wholesale">
+              <span class="kicker">Money In</span>
+              <h3>Delivered twice, invoiced once</h3>
+              <p>How the same order goes out two times, and how to stop it.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/proof-of-delivery/" data-good-for="wholesale">
+              <span class="kicker">Money In</span>
+              <h3>&quot;We never got it&quot;</h3>
+              <p>What good proof of delivery looks like, and why a squiggle won&#x27;t help you.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/supplier-rebates/" data-good-for="trades wholesale">
+              <span class="kicker">Costs Down</span>
+              <h3>The supplier rebate you never claimed</h3>
+              <p>You agreed a good deal in January. Did anyone check you got it?</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/special-orders/" data-good-for="trades wholesale">
+              <span class="kicker">Money In</span>
+              <h3>The special order nobody billed</h3>
+              <p>One-off orders skip the normal route. That&#x27;s how they skip the invoice too.</p>
+              <span class="more">Read article</span>
+            </a>
+            <a class="res-item res-card" href="/resources/cash-on-delivery/" data-good-for="wholesale">
+              <span class="kicker">Money In</span>
+              <h3>Cash on delivery, without the worry</h3>
+              <p>It sounds like the safest way to get paid. There are a few gaps to close first.</p>
+              <span class="more">Read article</span>
+            </a>
 
             <!-- Copy this card into any of the three article sections, then remove the comment markers around your copy.
             <a class="res-item res-card" href="/resources/your-article-slug/" data-good-for="everyone">
@@ -687,6 +751,7 @@
             -->
 
           </div>
+          <button type="button" class="res-more" hidden>Show all guides</button>
         </section>
 
         <section class="res-section" id="what-weve-found" aria-labelledby="found-title">
@@ -781,6 +846,7 @@
   var none = document.querySelector('.res-none');
   if (!items.length) return;
   function apply(group) {
+    current = group;
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === group ? 'true' : 'false'); });
     items.forEach(function (el) {
       var tags = (el.dataset.goodFor || 'everyone').split(/\s+/);
@@ -788,6 +854,11 @@
       el.classList.toggle('is-hidden', !show);
       if (!show && el.open) el.open = false;
     });
+    // Guides: show the first nine until "Show all guides" is pressed. A filter shows every match.
+    var guides = document.querySelectorAll('#guides .res-item'), more = document.querySelector('.res-more');
+    var limit = group === 'everyone' && !showAll;
+    guides.forEach(function (el, i) { el.classList.toggle('is-more', limit && i >= LIMIT); });
+    if (more) more.hidden = !(limit && guides.length > LIMIT);
     var any = false;
     sections.forEach(function (sec) {
       var visible = sec.querySelectorAll('.res-item:not(.is-hidden)').length > 0;
@@ -796,6 +867,13 @@
     });
     none.hidden = any;
   }
+  var LIMIT = 9, showAll = false, current = 'everyone';
+  var moreBtn = document.querySelector('.res-more');
+  if (moreBtn) moreBtn.addEventListener('click', function () {
+    showAll = true; apply(current);
+    var next = document.querySelectorAll('#guides .res-item')[LIMIT];
+    if (next) next.focus();
+  });
   buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.filter); }); });
   // Optional link straight to a group, e.g. /resources/?for=trades
   var start = new URLSearchParams(location.search).get('for');

@@ -148,6 +148,10 @@
     .library:not(:has(.res-item)) .res-filter { display: none; }
     .res-section.is-empty, .res-item.is-hidden { display: none; }
     .res-intro { color: var(--muted); font-size: 1.1rem; max-width: 60ch; margin: -.6rem 0 1.6rem; }
+    .res-more { display: block; margin: 1.8rem auto 0; font: inherit; font-weight: 700; color: var(--green); background: var(--paper);
+      border: 2px solid var(--green); border-radius: 999px; padding: .7rem 1.6rem; cursor: pointer; }
+    .res-more:hover { background: var(--green); color: #fff; }
+    .res-more[hidden], .res-item.is-more { display: none; }
     .res-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin-bottom: 1rem; }
     .res-filter-label { font-weight: 700; margin-right: .4rem; }
     .res-filter button {
@@ -309,6 +313,29 @@
     .art-next { padding: 0 0 clamp(3rem, 6vw, 4.5rem); }
     .art-next > .wrap > .label { display: block; font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .8rem; }
     .art-next .res-card { max-width: 520px; }
+    .table-wrap { margin: 1.6rem 0 2rem; }
+    .art-table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; background: #fff; border: 1px solid var(--line); }
+    .art-table th { background: var(--sage-light); text-align: left; font-weight: 700; padding: .75rem .9rem; border-bottom: 2px solid var(--green); vertical-align: bottom; }
+    .art-table td { padding: .75rem .9rem; border-top: 1px solid var(--line); vertical-align: top; }
+    .art-table td:first-child { font-weight: 700; }
+    @media (max-width: 640px) {
+      .art-table, .art-table tbody, .art-table tr, .art-table td { display: block; width: 100%; }
+      .art-table { border: 0; background: none; }
+      .art-table thead { display: none; }
+      .art-table tr { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 0 8px 8px 0; padding: .9rem 1rem; margin-bottom: .8rem; }
+      .art-table td { border: 0; padding: .3rem 0; }
+      .art-table td:empty { display: none; }
+      .art-table td::before { content: attr(data-label); display: block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+      .art-table td:first-child { font-family: var(--display); font-size: 1.15rem; padding-top: 0; }
+      .art-table td:first-child::before { font-family: var(--font); }
+    }
+    .copy-box { position: relative; background: var(--navy); color: #fff; border-radius: 10px; padding: 1.3rem 1.4rem 1.3rem; margin: 1.6rem 0 2rem; }
+    .copy-text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .95rem; line-height: 1.65; padding-right: 5.5rem; }
+    .copy-text p { margin: 0; font-size: inherit; line-height: inherit; }
+    .copy-btn { position: absolute; top: .9rem; right: .9rem; font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; color: var(--navy);
+      background: var(--sage); border: 0; border-radius: 999px; padding: .45rem 1rem; }
+    .copy-btn:hover { background: #fff; }
+    @media (max-width: 640px) { .copy-text { padding-right: 0; padding-bottom: 3rem; } .copy-btn { top: auto; bottom: .9rem; } }
     .art-sources a { color: var(--muted); }
     .art-sources a:hover { color: var(--green); }
     .art-note { padding: 0 0 1.6rem; }
@@ -426,6 +453,15 @@
       </div>
     </article>
 
+    <section class="art-next"><div class="wrap narrow">
+      <span class="label">Read next</span>
+      <a class="res-card" href="/resources/build-a-raci/" data-good-for="everyone">
+              <span class="kicker">People</span>
+              <h3>Who does what? Build a RACI in an hour</h3>
+              <p>A simple grid that shows who does each step, who answers for it, and where the gaps are.</p>
+              <span class="more">Read article</span>
+            </a>
+    </div></section>
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <span class="kicker">Talk to us</span>
