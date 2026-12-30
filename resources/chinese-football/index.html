@@ -179,6 +179,8 @@
     .try-body .more::after, .res-card .more::after { content: " \2192"; }
 
 
+
+
     /* "Why does this keep happening?" picker */
     .why { background: var(--navy); color: #fff; padding: clamp(3rem, 7vw, 4.5rem) 0; scroll-margin-top: 90px; }
     .why h2 { color: #fff; font-size: clamp(1.9rem, 4vw, 2.8rem); max-width: none; margin-bottom: .6rem; }
@@ -304,6 +306,15 @@
     .art-next { padding: 0 0 clamp(3rem, 6vw, 4.5rem); }
     .art-next > .wrap > .label { display: block; font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .8rem; }
     .art-next .res-card { max-width: 520px; }
+    .art-nextstep { margin: 1.6rem 0 0; }
+    .art-nextstep .label { display: block; font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
+    .art-nextstep a { font-weight: 700; color: var(--green); font-size: 1.1rem; }
+    .art-nextstep a::after { content: " \2192"; }
+    .art-lead { padding: 0 0 clamp(2.5rem, 5vw, 3.5rem); }
+    .art-lead p { font-size: 1.2rem; line-height: 1.6; margin: 0; max-width: 46ch; }
+    .contact-navy { background: var(--navy); border-bottom: 1px solid rgba(255,255,255,.14); }
+    .contact-navy .kicker { color: #8FD3B2; }
+    .contact-navy .contact-small { font-size: .98rem; color: #C9D3E0; margin: 1.2rem 0 0; }
   </style>
 </head>
 <body>
@@ -389,7 +400,6 @@
         <li>Al Jazeera, 12 April 2023 (China&#x27;s lofty football goals)</li>
       </ul>
     </div></section>
-
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <span class="kicker">Talk to us</span>
